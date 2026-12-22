@@ -62,6 +62,11 @@ public final class Settings {
         return wearOverrides.getOrDefault(type, toolsWearOut);
     }
 
+    /** Whether dispenser tools wear out at all (before per-interaction overrides). */
+    public boolean toolsWearOut() {
+        return toolsWearOut;
+    }
+
     /** Whether tools with Mending are exempt from wear (Mending can't repair inside a dispenser). */
     public boolean mendingNeverWears() {
         return mendingNeverWears;
