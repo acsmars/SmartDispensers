@@ -1,15 +1,13 @@
 package com.acsmars.smartdispensers.interactions;
 
-import com.acsmars.smartdispensers.SmartDispensers;
-import org.bukkit.block.Block;
-import org.bukkit.event.block.BlockDispenseEvent;
+import com.acsmars.smartdispensers.DispenseContext;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.Plugin;
 
 public interface Interaction {
-    boolean validInteraction(Plugin plugin, BlockDispenseEvent event, ItemStack sourceItem, Block targetBlock);
-
-    boolean performInteraction(SmartDispensers plugin, BlockDispenseEvent event, ItemStack sourceItem, Block targetBlock);
-
-    InteractionType getInteractionType();
+    /**
+     * Tries to act with the item in {@code slot}. Returns true if something was done; the
+     * dispenser then doesn't fire. Implementations change the dispenser's slots through
+     * {@link DispenseContext#consumeOne} and {@link DispenseContext#wear}.
+     */
+    boolean apply(DispenseContext ctx, int slot, ItemStack item, InteractionType type);
 }

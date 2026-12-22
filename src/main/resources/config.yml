@@ -1,120 +1,140 @@
+# SmartDispensers configuration
+#
+# A dispenser looks through all of its slots for items listed under "interactions" and tries each
+# item's interactions in order. The first one that works is used and the dispenser does not fire.
+# An item may be listed more than once; its interactions are merged in the order they appear.
+#
+# If nothing works, the item the dispenser picked is handled like this:
+#   - an item listed below that has a vanilla dispenser use (shears, flint and steel, tridents)
+#     falls back to vanilla (shears harvest honeycomb, flint and steel lights fires and TNT, ...)
+#   - any other listed item stays in the dispenser (tools, buckets, seeds, saddles, ...)
+#   - an unlisted plain block item is placed in front of the dispenser, if it can stand there
+#   - anything else is dispensed as in vanilla
+#
+# Interactions: attackwithweapon, breakwithtool, breedmob, chargecreeper, collectfluid, equipsaddle,
+#               ignitemob, milkcow, placeblock, plantcrop, shearsheep, shearmooshroom, tillsoil
+#
+# Output (milk, filled buckets, wool, mushrooms) goes into a container below the dispenser, then a
+# container below the block in front, and is dropped in front of the dispenser if neither has room.
+
+interactions:
+  - saddle: [equipsaddle]
+  - trident: [chargecreeper]
+  - flint_and_steel: [ignitemob]
+  - bucket: [milkcow, collectfluid]
+  - shears: [shearsheep, shearmooshroom, breakwithtool]
+  - wooden_pickaxe: [breakwithtool]
+  - stone_pickaxe: [breakwithtool]
+  - copper_pickaxe: [breakwithtool]
+  - golden_pickaxe: [breakwithtool]
+  - iron_pickaxe: [breakwithtool]
+  - diamond_pickaxe: [breakwithtool]
+  - netherite_pickaxe: [breakwithtool]
+  - wooden_axe: [breakwithtool, attackwithweapon]
+  - stone_axe: [breakwithtool, attackwithweapon]
+  - copper_axe: [breakwithtool, attackwithweapon]
+  - golden_axe: [breakwithtool, attackwithweapon]
+  - iron_axe: [breakwithtool, attackwithweapon]
+  - diamond_axe: [breakwithtool, attackwithweapon]
+  - netherite_axe: [breakwithtool, attackwithweapon]
+  - wooden_shovel: [breakwithtool]
+  - stone_shovel: [breakwithtool]
+  - copper_shovel: [breakwithtool]
+  - golden_shovel: [breakwithtool]
+  - iron_shovel: [breakwithtool]
+  - diamond_shovel: [breakwithtool]
+  - netherite_shovel: [breakwithtool]
+  - wooden_hoe: [tillsoil]
+  - stone_hoe: [tillsoil]
+  - copper_hoe: [tillsoil]
+  - golden_hoe: [tillsoil]
+  - iron_hoe: [tillsoil]
+  - diamond_hoe: [tillsoil]
+  - netherite_hoe: [tillsoil]
+  - wooden_sword: [attackwithweapon]
+  - stone_sword: [attackwithweapon]
+  - copper_sword: [attackwithweapon]
+  - golden_sword: [attackwithweapon]
+  - iron_sword: [attackwithweapon]
+  - diamond_sword: [attackwithweapon]
+  - netherite_sword: [attackwithweapon]
+  - wooden_spear: [attackwithweapon]
+  - stone_spear: [attackwithweapon]
+  - copper_spear: [attackwithweapon]
+  - golden_spear: [attackwithweapon]
+  - iron_spear: [attackwithweapon]
+  - diamond_spear: [attackwithweapon]
+  - netherite_spear: [attackwithweapon]
+  - mace: [attackwithweapon]
+  - oak_sapling: [plantcrop]
+  - spruce_sapling: [plantcrop]
+  - birch_sapling: [plantcrop]
+  - jungle_sapling: [plantcrop]
+  - acacia_sapling: [plantcrop]
+  - dark_oak_sapling: [plantcrop]
+  - cherry_sapling: [plantcrop]
+  - pale_oak_sapling: [plantcrop]
+  - poplar_sapling: [plantcrop]
+  - mangrove_propagule: [plantcrop]
+  - wheat_seeds: [plantcrop, breedmob]
+  - pumpkin_seeds: [plantcrop]
+  - melon_seeds: [plantcrop]
+  - beetroot_seeds: [plantcrop]
+  - torchflower_seeds: [plantcrop]
+  - pitcher_pod: [plantcrop]
+  - potato: [plantcrop]
+  - carrot: [plantcrop, breedmob]
+  - nether_wart: [plantcrop]
+  - cocoa_beans: [plantcrop]
+  - sweet_berries: [plantcrop]
+  - wheat: [breedmob]
+  - slime_ball: [breedmob]
+  - cactus: [breedmob]
+
+# Block items the place-block fallback never places.
 nonplaceable:
   - wheat
-interactions:
-  - saddle:
-      - equipsaddle
-  - trident:
-      - chargecreeper
-  - flint_and_steel:
-      - ignitemob
-  - bucket:
-      - milkcow
-      - collectfluid
-  - shears:
-      - shearsheep
-      - shearmooshroom
-      - breakwithtool
-  - wooden_pickaxe:
-      - breakwithtool
-  - stone_pickaxe:
-      - breakwithtool
-  - golden_pickaxe:
-      - breakwithtool
-  - iron_pickaxe:
-      - breakwithtool
-  - diamond_pickaxe:
-      - breakwithtool
-  - netherite_pickaxe:
-      - breakwithtool
-  - wooden_axe:
-      - breakwithtool
-      - attackwithweapon
-  - stone_axe:
-      - breakwithtool
-      - attackwithweapon
-  - golden_axe:
-      - breakwithtool
-      - attackwithweapon
-  - iron_axe:
-      - breakwithtool
-      - attackwithweapon
-  - diamond_axe:
-      - breakwithtool
-      - attackwithweapon
-  - netherite_axe:
-      - breakwithtool
-      - attackwithweapon
-  - wooden_shovel:
-      - breakwithtool
-  - stone_shovel:
-      - breakwithtool
-  - golden_shovel:
-      - breakwithtool
-  - iron_shovel:
-      - breakwithtool
-  - diamond_shovel:
-      - breakwithtool
-  - netherite_shovel:
-      - breakwithtool
-  - wooden_hoe:
-      - tillsoil
-  - stone_hoe:
-      - tillsoil
-  - golden_hoe:
-      - tillsoil
-  - iron_hoe:
-      - tillsoil
-  - diamond_hoe:
-      - tillsoil
-  - netherite_hoe:
-      - tillsoil
-  - wooden_sword:
-      - attackwithweapon
-  - stone_sword:
-      - attackwithweapon
-  - golden_sword:
-      - attackwithweapon
-  - iron_sword:
-      - attackwithweapon
-  - diamond_sword:
-      - attackwithweapon
-  - netherite_sword:
-      - attackwithweapon
-  - oak_sapling:
-      - plantcrop
-  - spruce_sapling:
-      - plantcrop
-  - birch_sapling:
-      - plantcrop
-  - jungle_sapling:
-      - plantcrop
-  - acacia_sapling:
-      - plantcrop
-  - dark_oak_sapling:
-      - plantcrop
-  - wheat_seeds:
-      - plantcrop
-  - pumpkin_seeds:
-      - plantcrop
-  - melon_seeds:
-      - plantcrop
-  - beetroot_seeds:
-      - plantcrop
-  - potato:
-      - plantcrop
-  - nether_wart:
-      - plantcrop
-  - carrot:
-      - plantcrop
-  - cocoa_beans:
-      - plantcrop
-  - wheat:
-      - breedmob
-  - carrot:
-      - breedmob
-  - wheat_seeds:
-      - breedmob
-  - slime_ball:
-      - breedmob
-  - cactus:
-      - breedmob
+
+durability:
+  # Set to false and tools used by dispensers never wear out.
+  # Wear follows vanilla: per-block and per-attack amounts from the item, Unbreaking and the
+  # unbreakable flag are respected. Mending can't repair tools in a dispenser (no XP involved).
+  tools-wear-out: true
+  # Tools with Mending never wear out in dispensers. Mending repairs with XP, which a dispenser
+  # never collects, so this gives it a use there. Applies even when tools-wear-out is true.
+  mending-never-wears: true
+  # Per-interaction exceptions to tools-wear-out, for example:
+  #   breakwithtool: false
+  overrides: {}
+
+attack:
+  # Entity types that attackwithweapon and ignitemob never touch.
+  never-attack:
+    - player
+    - armor_stand
+    - villager
+    - wandering_trader
+    - iron_golem
+    - snow_golem
+    - copper_golem
+    - allay
+  # Leave tamed pets alone.
+  skip-tamed: true
+  # Leave mobs with a custom name (name tag) alone.
+  skip-name-tagged: true
+  # Credit hits to the nearest player within credit-radius blocks, so kills give player-kill drops
+  # and XP (like a mob farm). Mobs that fight back target that player. False: nobody is credited.
+  credit-nearest-player: true
+  credit-radius: 20
+  # Looting on the dispenser's weapon raises the drops of mobs it kills. Needs a credited player
+  # (above); the player's own held item doesn't count. False: Looting comes from the item the
+  # credited player is holding, as if they had made the kill.
+  looting-from-dispenser: true
+
+break:
+  # Let tools break blocks that hold items (chests, barrels, furnaces, hoppers, shulker boxes, ...).
+  # Their contents would spill. Death chests are chests, so this also protects them.
+  allow-containers: false
+  # Blocks that tools in dispensers never break, for example:
+  #   - spawner
+  never-break: []

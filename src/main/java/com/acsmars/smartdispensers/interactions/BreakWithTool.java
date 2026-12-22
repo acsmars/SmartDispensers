@@ -1,65 +1,70 @@
 package com.acsmars.smartdispensers.interactions;
 
-import com.acsmars.smartdispensers.SmartDispensers;
-import org.bukkit.Location;
+import com.acsmars.smartdispensers.DispenseContext;
+import com.acsmars.smartdispensers.DropCapture;
+import com.acsmars.smartdispensers.Protection;
+import io.papermc.paper.datacomponent.DataComponentTypes;
+import io.papermc.paper.datacomponent.item.Tool;
+import io.papermc.paper.registry.RegistryKey;
+import io.papermc.paper.registry.TypedKey;
+import net.kyori.adventure.util.TriState;
 import org.bukkit.Material;
+import org.bukkit.Tag;
 import org.bukkit.block.Block;
-import org.bukkit.block.data.type.Snow;
-import org.bukkit.enchantments.Enchantment;
-import org.bukkit.event.block.BlockDispenseEvent;
+import org.bukkit.block.BlockType;
+import org.bukkit.block.data.Ageable;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.Plugin;
 
-import java.util.List;
+import java.util.Set;
 
+/**
+ * Mines the block in front with the tool. The tool must be the right kind for the block (its
+ * {@code tool} component speeds up mining it), or the block must break instantly (crops, flowers).
+ * Crops are only harvested when fully grown, stems never. Containers, EchoVault devices and the
+ * configured never-break blocks are left alone.
+ */
 public class BreakWithTool implements Interaction {
-    @Override
-    public boolean validInteraction(Plugin plugin, BlockDispenseEvent event, ItemStack sourceItem, Block targetBlock) {
-        if (targetBlock.getType().equals(Material.WATER) || targetBlock.getType().equals(Material.LAVA) || targetBlock.getType().equals(Material.AIR)) {
-            return false;
-        }
-        return targetBlock.isPreferredTool(sourceItem);
-    }
+
+    private static final Set<Material> NEVER = Set.of(
+            Material.MELON_STEM, Material.PUMPKIN_STEM, Material.ATTACHED_MELON_STEM, Material.ATTACHED_PUMPKIN_STEM);
 
     @Override
-    public boolean performInteraction(SmartDispensers plugin, BlockDispenseEvent event, ItemStack sourceItem, Block targetBlock) {
-        if (targetBlock.getType().equals(Material.SNOW)) {
+    public boolean apply(DispenseContext ctx, int slot, ItemStack item, InteractionType type) {
+        Block target = ctx.target;
+        if (target.isEmpty() || target.isLiquid() || NEVER.contains(target.getType())) return false;
 
-            try {
-                int layerCount = ((Snow) targetBlock.getBlockData()).getLayers();
+        Tool tool = item.getData(DataComponentTypes.TOOL);
+        if (tool == null) return false;
+        BlockType blockType = target.getType().asBlockType();
+        if (blockType == null) return false;
 
-                Location dropLocation = targetBlock.getLocation();
-                if (sourceItem.getItemMeta().hasEnchant(Enchantment.SILK_TOUCH)) {
-                    dropLocation.getWorld().dropItemNaturally(dropLocation, new ItemStack(Material.SNOW, layerCount));
-                } else {
-                    dropLocation.getWorld().dropItemNaturally(dropLocation, new ItemStack(Material.SNOWBALL, layerCount));
-                }
-                targetBlock.setType(Material.AIR);
-                event.setCancelled(true);
-                return true;
-            } catch (NullPointerException ignored) {
-            }
-        }
+        boolean instant = blockType.getHardness() == 0f;
+        if (!instant && !speedsUp(tool, blockType)) return false;
+        if (isUnripe(target)) return false;
+        if (Protection.isProtected(ctx.settings, target)) return false;
+        if (target.getDrops(item).isEmpty()) return false;
 
-        if (List.of(Material.BEE_NEST, Material.BEEHIVE).contains(targetBlock.getType())) {
-            event.setCancelled(false);
-            return true;
-        }
-
-        // If the block isn't breakable with this tool, don't break it
-        if (targetBlock.getDrops(sourceItem).size() < 1) {
-            event.setCancelled(true);
-            return false;
-        }
-
-
-        targetBlock.breakNaturally(sourceItem);
-        event.setCancelled(true);
+        // Drops go to the output container (below the dispenser, then below the block), else in front.
+        ctx.deliver(DropCapture.capture(() -> target.breakNaturally(item, true, false)));
+        if (!instant) ctx.wear(slot, tool.damagePerBlock(), type);
         return true;
     }
 
-    @Override
-    public InteractionType getInteractionType() {
-        return InteractionType.BREAK_WITH_TOOL;
+    /** Vanilla picks the speed from the first rule that matches the block and sets a speed. */
+    static boolean speedsUp(Tool tool, BlockType blockType) {
+        TypedKey<BlockType> key = TypedKey.create(RegistryKey.BLOCK, blockType.getKey());
+        for (Tool.Rule rule : tool.rules()) {
+            if (rule.speed() != null && rule.blocks().contains(key)) {
+                return rule.speed() > 1f && rule.correctForDrops() != TriState.FALSE;
+            }
+        }
+        return false;
+    }
+
+    private static boolean isUnripe(Block block) {
+        Material type = block.getType();
+        boolean crop = Tag.CROPS.isTagged(type) || type == Material.COCOA || type == Material.NETHER_WART
+                || type == Material.SWEET_BERRY_BUSH;
+        return crop && block.getBlockData() instanceof Ageable age && age.getAge() < age.getMaximumAge();
     }
 }

@@ -1,83 +1,41 @@
 package com.acsmars.smartdispensers.interactions;
 
-import com.acsmars.smartdispensers.SmartDispensers;
-import com.acsmars.smartdispensers.Util;
-import org.bukkit.Location;
+import com.acsmars.smartdispensers.DispenseContext;
 import org.bukkit.Material;
-import org.bukkit.block.Block;
-import org.bukkit.block.BlockFace;
-import org.bukkit.block.Chest;
-import org.bukkit.block.Container;
-import org.bukkit.entity.Cow;
+import org.bukkit.NamespacedKey;
+import org.bukkit.entity.Ageable;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
-import org.bukkit.event.block.BlockDispenseEvent;
-import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.metadata.FixedMetadataValue;
-import org.bukkit.metadata.MetadataValue;
-import org.bukkit.plugin.Plugin;
+import org.bukkit.persistence.PersistentDataType;
 
-import java.util.List;
-import java.util.Optional;
+import java.util.Set;
 
+/**
+ * Milks an adult cow, mooshroom or goat into an empty bucket and sends the milk to the output.
+ * Each animal can be milked by dispensers once every 15 seconds.
+ */
 public class MilkCow implements Interaction {
 
-    private final long minMilkingDelay = 15000L;
+    private static final Set<EntityType> MILKABLE = Set.of(EntityType.COW, EntityType.MOOSHROOM, EntityType.GOAT);
+    private static final long COOLDOWN_MILLIS = 15_000L;
+    private static final NamespacedKey LAST_MILKED = new NamespacedKey("smartdispensers", "last_milked");
 
     @Override
-    public boolean validInteraction(Plugin plugin, BlockDispenseEvent event, ItemStack sourceItem, Block targetBlock) {
-        return (sourceItem.getType() == Material.BUCKET && targetBlock.getType() != Material.WATER && targetBlock.getType() != Material.LAVA);
-    }
+    public boolean apply(DispenseContext ctx, int slot, ItemStack item, InteractionType type) {
+        if (item.getType() != Material.BUCKET) return false;
+        long now = System.currentTimeMillis();
 
-    @Override
-    public boolean performInteraction(SmartDispensers plugin, BlockDispenseEvent event, ItemStack sourceItem, Block targetBlock) {
-        Optional<Cow> possibleCow = targetBlock.getWorld().getNearbyEntities(targetBlock.getLocation(), 1, 1, 1, x -> x.getType() == EntityType.COW)
-                .stream().map(x -> (Cow) x).filter(x -> isMilkable(plugin, x)).findFirst();
-        if (possibleCow.isPresent()) {
-            // We've milked a cow, now we need to put the milk bucket somewhere.
-            sourceItem.setAmount(sourceItem.getAmount() - 1); // If this is an event item, it'll get removed by the scheduler instead
-            markMilked(plugin, possibleCow.get());
-            // Check for a container with inventory space below the cow
-            Block belowBlock = targetBlock.getRelative(BlockFace.DOWN);
-            if (belowBlock instanceof Container) {
-                Container container = (Container) belowBlock.getState();
-                Inventory containerInventory = container.getInventory();
-                if (Util.inventoryHasSpace(containerInventory)) {
-                    containerInventory.addItem(new ItemStack(Material.MILK_BUCKET));
-                    return true;
-                }
-            }
-            // There was no chest with space for the bucket.
-            try {
-                Location dropLocation = targetBlock.getLocation();
-                dropLocation.getWorld().dropItemNaturally(dropLocation, new ItemStack(Material.MILK_BUCKET));
-                return true;
-            } catch (NullPointerException npe) {
-            }
+        for (Entity entity : ctx.entitiesInFront(0, e -> MILKABLE.contains(e.getType()))) {
+            if (entity instanceof Ageable ageable && !ageable.isAdult()) continue;
+            Long last = entity.getPersistentDataContainer().get(LAST_MILKED, PersistentDataType.LONG);
+            if (last != null && now < last + COOLDOWN_MILLIS) continue;
+
+            entity.getPersistentDataContainer().set(LAST_MILKED, PersistentDataType.LONG, now);
+            ctx.consumeOne(slot);
+            ctx.deliver(new ItemStack(Material.MILK_BUCKET));
+            return true;
         }
         return false;
-    }
-
-    @Override
-    public InteractionType getInteractionType() {
-        return InteractionType.MILK_COW;
-    }
-
-    private boolean isMilkable(Plugin plugin, Cow cow) {
-        List<MetadataValue> cowMetadataValues = cow.getMetadata("dispenserMilked");
-        if (cowMetadataValues.size() > 0) {
-            long lastMilkedTimestamp = cowMetadataValues.get(0).asLong();
-            return System.currentTimeMillis() >= lastMilkedTimestamp + minMilkingDelay;
-        }
-        return true;
-    }
-
-    /**
-     * Timestamp this cow with the current time it was milked.
-     *
-     * @param cow
-     */
-    private void markMilked(Plugin plugin, Cow cow) {
-        cow.setMetadata("dispenserMilked", new FixedMetadataValue(plugin, System.currentTimeMillis()));
     }
 }

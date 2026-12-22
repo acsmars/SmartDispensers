@@ -1,0 +1,91 @@
+# The SmartDispensers guide book, opened with /sdguide.
+# Pages are separated by a line with only "---". Lines starting with # are ignored.
+# Text is MiniMessage (https://docs.advntr.dev/minimessage/format.html). A page holds about
+# 14 lines of 19 characters. Placeholders: <credit_radius>, <wear>.
+<b>Smart Dispensers</b>
+
+Dispensers that use the tools and items inside them: they mine, fight, shear, milk, breed, plant and more.
+
+<dark_gray>Turn the page for the contents.</dark_gray>
+---
+<b>Contents</b>
+<dark_gray>(click a topic)</dark_gray>
+
+<click:change_page:3><dark_blue>How it works</dark_blue></click>
+<click:change_page:4><dark_blue>Placing blocks</dark_blue></click>
+<click:change_page:5><dark_blue>Mining</dark_blue></click>
+<click:change_page:6><dark_blue>Weapons</dark_blue></click>
+<click:change_page:8><dark_blue>Shears</dark_blue></click>
+<click:change_page:9><dark_blue>Buckets</dark_blue></click>
+<click:change_page:10><dark_blue>Animals</dark_blue></click>
+<click:change_page:11><dark_blue>Farming</dark_blue></click>
+<click:change_page:12><dark_blue>Fire & lightning</dark_blue></click>
+<click:change_page:13><dark_blue>Tool wear</dark_blue></click>
+---
+<b>How it works</b>
+
+Put items in a dispenser and power it. It looks through every slot for something it can do, and does the first thing that works.
+
+Outputs go into a <b>container under the dispenser</b>, else one under the block in front, else they drop.
+---
+<b>Placing blocks</b>
+
+A plain block item is placed in front, if the space is empty (or water or lava) and the block can stand there.
+
+Named or custom items, beds, doors and tall plants are shot out instead, so nothing is lost.
+---
+<b>Mining</b>
+
+Pickaxes, axes, shovels and shears mine the block in front when they're the right tool for it. Ripe crops are harvested; unripe ones are left.
+
+<b>Never mined:</b> chests and other containers, graves, EchoVault blocks.
+---
+<b>Weapons</b>
+
+Swords, axes, spears and the mace hit mobs in front, using their own damage and enchantments.
+
+<b>Never hit:</b> players, villagers, traders, golems, allays, armor stands, pets, named or baby mobs.
+---
+<b>Weapons: kills</b>
+
+The nearest player in survival within <credit_radius> blocks gets each kill: XP, player-only drops, and <b>Looting from the dispenser's weapon</b>.
+
+Item drops go to the output container.
+---
+<b>Shears</b>
+
+Shears shear sheep and mooshrooms in front; the wool or mushrooms go to the output.
+
+With nothing to shear, they mine leaves, vines and cobwebs, or take honeycomb from a full hive.
+---
+<b>Buckets</b>
+
+Empty buckets milk cows, mooshrooms and goats (each once per 15 seconds), and scoop up water, lava or powder snow: a source block or a full cauldron.
+
+Filled buckets go to the output.
+---
+<b>Animals</b>
+
+Breeding food feeds two animals of a kind per pulse, so one pulse breeds a pair: wheat, seeds, carrots, slime balls, cactus.
+
+Saddles go on horses, donkeys, mules, camels, pigs and striders.
+---
+<b>Farming</b>
+
+Seeds, carrots, potatoes, saplings, berries, nether wart and pitcher pods are planted in front, or on the block one down in front.
+
+Cocoa beans go on a jungle log beside the space in front.
+
+Hoes till dirt the same way.
+---
+<b>Fire & lightning</b>
+
+Flint and steel lights a creeper's fuse, or sets another mob on fire. With no mob in front it lights fires and TNT as usual.
+
+A <b>Channeling</b> trident charges a creeper in front with lightning.
+---
+<b>Tool wear</b>
+
+<wear>
+
+When there's nothing to do, tools, buckets, food and seeds stay in the dispenser.

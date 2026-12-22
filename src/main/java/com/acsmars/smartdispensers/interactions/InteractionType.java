@@ -1,48 +1,54 @@
 package com.acsmars.smartdispensers.interactions;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.experimental.Accessors;
+import org.bukkit.entity.EntityType;
 
 import java.util.Optional;
 
-@AllArgsConstructor
 public enum InteractionType {
-    ATTACK_WITH_WEAPON(new AttackWithWeapon(), "attackwithweapon", false),
-    BREAK_WITH_TOOL(new BreakWithTool(), "breakwithtool", false),
-    BREED_MOB(new BreedMob(), "breedmob", true),
-    CHARGE_CREEPER(new ChargeCreeper(), "chargecreeper", false),
-    COLLECT_FLUID(new CollectFluid(), "collectfluid", true),
-    EQUIP_SADDLE(new EquipSaddle(), "equipsaddle", true),
-    IGNITE_MOB(new IgniteMob(), "ignitemob", false),
-    MILK_COW(new MilkCow(), "milkcow", true),
-    PLACE_BLOCK(new PlaceBlock(), "placeblock", true),
-    PLANT_CROP(new PlantCrop(), "plantcrop", true),
-    SHEAR_SHEEP(new ShearSheep(), "shearsheep", false),
-    SHEAR_MOOSHROOM(new ShearMooshroom(), "shearmooshroom", false),
-    TILL_SOIL(new TillSoil(), "tillsoil", false);
+    ATTACK_WITH_WEAPON("attackwithweapon", true, new AttackWithWeapon()),
+    BREAK_WITH_TOOL("breakwithtool", true, new BreakWithTool()),
+    BREED_MOB("breedmob", true, new BreedMob()),
+    CHARGE_CREEPER("chargecreeper", false, new ChargeCreeper()),
+    COLLECT_FLUID("collectfluid", true, new CollectFluid()),
+    EQUIP_SADDLE("equipsaddle", true, new EquipSaddle()),
+    IGNITE_MOB("ignitemob", false, new IgniteMob()),
+    MILK_COW("milkcow", true, new MilkCow()),
+    PLACE_BLOCK("placeblock", false, new PlaceBlock()),
+    PLANT_CROP("plantcrop", true, new PlantCrop()),
+    SHEAR_SHEEP("shearsheep", false, new ShearMob(EntityType.SHEEP)),
+    SHEAR_MOOSHROOM("shearmooshroom", false, new ShearMob(EntityType.MOOSHROOM)),
+    TILL_SOIL("tillsoil", true, new TillSoil());
 
-    @Getter
-    public final Interaction interaction;
+    private final String configName;
+    private final boolean keepsItem;
+    private final Interaction interaction;
 
-    @Getter
-    public final String name;
+    InteractionType(String configName, boolean keepsItem, Interaction interaction) {
+        this.configName = configName;
+        this.keepsItem = keepsItem;
+        this.interaction = interaction;
+    }
+
+    public String configName() {
+        return configName;
+    }
 
     /**
-     * True if the event item is consumed by the action.
-     * This is used to determine if we should schedule a removal when this item is the event item.
+     * True if an item using this interaction should stay in the dispenser when nothing applies.
+     * False if the item has a vanilla dispenser behaviour worth falling back to.
      */
-    @Accessors(fluent = true)
-    @Getter
-    public final boolean consumeItem;
+    public boolean keepsItem() {
+        return keepsItem;
+    }
+
+    public Interaction interaction() {
+        return interaction;
+    }
 
     public static Optional<InteractionType> fromName(String name) {
-        for (InteractionType interactionType : InteractionType.values()) {
-            if (interactionType.getName().equalsIgnoreCase(name.trim())) {
-                return Optional.of(interactionType);
-            }
+        for (InteractionType type : values()) {
+            if (type.configName.equalsIgnoreCase(name.trim())) return Optional.of(type);
         }
         return Optional.empty();
     }
-
 }
