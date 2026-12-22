@@ -110,7 +110,8 @@ Sorted by severity. Within a group the order is the planned work order.
 ## Test checklist (test server)
 Test world: `testworld/` (see its README). `[x]` = confirmed in game, with the date.
 
-- [ ] One dispenser per interaction, facing each of the 6 directions (all stations face south).
+- [x] Facing north, east, west, up and down: placing, mining, bucket, shearing, sword, hoe (not down, by design): 29/29 with `/function sdtest:facing_test`, and 0/29 when not fired (2026-12-21). South is covered by the main rows.
+- [ ] Other actions (milking, saddles, breeding, planting, cocoa, creepers) in other directions: same entity and block search code, not tested separately.
 - [x] Shulker box with contents, TNT, carved pumpkin at an armor stand, chest at a donkey (2026-12-21).
 - [x] Plain cobblestone placed, named cobblestone shot out (2026-12-21).
 - [x] Flowing lava, flowing water, partly filled cauldrons (2026-12-21).

@@ -1,0 +1,34 @@
+scoreboard objectives add sd dummy
+scoreboard objectives add sdr dummy
+scoreboard players reset * sdr
+scoreboard players set #pass sd 0
+setblock -1 -59 76 redstone_block
+setblock 4 -59 76 redstone_block
+setblock 9 -59 76 redstone_block
+setblock 14 -59 76 redstone_block
+setblock 19 -59 76 redstone_block
+setblock 24 -59 76 redstone_block
+setblock 0 -59 87 redstone_block
+setblock 5 -59 87 redstone_block
+setblock 10 -59 87 redstone_block
+setblock 15 -59 87 redstone_block
+setblock 20 -59 87 redstone_block
+setblock 25 -59 87 redstone_block
+setblock 0 -59 99 redstone_block
+setblock 5 -59 99 redstone_block
+setblock 10 -59 99 redstone_block
+setblock 15 -59 99 redstone_block
+setblock 20 -59 99 redstone_block
+setblock 25 -59 99 redstone_block
+setblock -1 -59 112 redstone_block
+setblock 4 -59 112 redstone_block
+setblock 9 -59 112 redstone_block
+setblock 14 -59 112 redstone_block
+setblock 19 -59 112 redstone_block
+setblock 24 -59 112 redstone_block
+setblock -1 -58 124 redstone_block
+setblock 4 -58 124 redstone_block
+setblock 9 -58 124 redstone_block
+setblock 14 -58 124 redstone_block
+setblock 19 -58 124 redstone_block
+schedule function sdtest:facing_check 30t

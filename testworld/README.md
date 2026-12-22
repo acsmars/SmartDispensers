@@ -9,7 +9,7 @@ the checklist in `TODO.md` can be tried by pressing a button.
    `generate-structures=false`, `spawn-protection=0`.
 2. Copy `testworld/sdtest/` to `<server>/sdtest/datapacks/sdtest/` and start the server.
 3. Run once: `/function sdtest:setup` (freezes time and weather, turns off mob spawning and
-   mob griefing, keeps inventory, force-loads the area).
+   mob griefing, keeps inventory, force-loads the area; build also force-loads it).
 4. Run `/function sdtest:build`. Run it again at any time to reset every station.
 
 ## Layout
@@ -27,5 +27,6 @@ north of the first row:
 | Tools, wear | 48 | mining with right and wrong tools, protected chests, durability, Mending, Unbreaking, hoes |
 | Farming | 60 | crops, saplings, cocoa, harvesting ripe vs unripe wheat, nether wart, berries |
 | Blast area | x = -36 | TNT, lighting TNT, charging and lighting creepers |
+| Facing | 76-124 | placing, mining, buckets, shearing, swords and hoes with the dispenser facing north, east, west, up and down (hoe skipped facing down). `/function sdtest:facing_test` fires them all and prints PASS/FAIL; rebuild before running it again |
 
 Edit `gen.py` and run `python3 testworld/gen.py` to change the stations.

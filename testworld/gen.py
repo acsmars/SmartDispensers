@@ -63,9 +63,10 @@ X = lambda i: i * 4
 ench = lambda d: '"minecraft:enchantments":{' + ",".join(f'"minecraft:{k}":{v}' for k, v in d.items()) + "}"
 
 # ---- clear the area -------------------------------------------------------------------
+c("forceload add -44 -16 84 150")
 c("kill @e[type=!player,x=-140,y=-64,z=-112,dx=320,dy=40,dz=300]")  # wide, to catch escapees
 for x0 in range(-40, 80, 20):
-    for z0 in range(-12, 88, 20):
+    for z0 in range(-12, 148, 20):
         c(f"fill {x0} {F} {z0} {x0+19} {F+6} {z0+19} air")
         c(f"fill {x0} {F-1} {z0} {x0+19} {F-1} {z0+19} grass_block")
 
@@ -205,6 +206,89 @@ pen(bx, 24); mob(bx, 24, "creeper", "NoAI:1b")
 bstation(36, [item("flint_and_steel")], "Flint+creeper", ["fuse lit,", "explodes"])
 pen(bx, 36); mob(bx, 36, "creeper", "NoAI:1b")
 
+# ---- Facing area: the direction-sensitive actions in the five other directions ------------------
+DIRS = {"north": (0, 0, -1), "east": (1, 0, 0), "west": (-1, 0, 0), "up": (0, 1, 0), "down": (0, -1, 0)}
+KINDS = ["place", "mine", "bucket", "shear", "attack", "till"]
+fire, check = [], []
+
+def add(a, b): return tuple(i + j for i, j in zip(a, b))
+def at(p): return f"{p[0]} {p[1]} {p[2]}"
+
+def fstation(i, z, facing, kind):
+    x = i * 5
+    d = DIRS[facing]
+    D = (x, F + 2 if facing == "down" else F + 1, z)
+    T = add(D, d)
+    side = "north" if facing in ("east", "west") else "west"
+    P = add(D, (0, 0, -1) if side == "north" else (-1, 0, 0))
+    button = f"stone_button[face=wall,facing={side}]"
+    mob = kind in ("shear", "attack")
+    if facing == "down":
+        B = None if mob else (x, F, z)          # output goes below the target
+    else:
+        B = (x, D[1] - 1, z)                    # output goes below the dispenser
+    tool = {"place": item("cobblestone", 16), "mine": item("iron_pickaxe"), "bucket": item("bucket", 4),
+            "shear": item("shears"), "attack": item("iron_sword"), "till": item("iron_hoe")}[kind]
+
+    # Walls around the target space (2 high), roof for mobs.
+    horiz = [(1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1)]
+    wall_y = [F, F + 1] if facing == "down" else [T[1], T[1] + 1]
+    for h in horiz:
+        n = add(T, h)
+        if (n[0], n[2]) == (D[0], D[2]) and facing not in ("up", "down"): continue
+        for y in wall_y: c(f"setblock {n[0]} {y} {n[2]} glass")
+    # Stone, not glass: zombies under glass burn at noon and lose health on their own.
+    if mob and facing != "down": c(f"setblock {T[0]} {T[1] + 2} {T[2]} stone")
+    if facing in ("north", "east", "west"): c(f"setblock {T[0]} {F} {T[2]} stone")
+    if B: c(f"setblock {at(B)} barrel[facing=north]")
+    c(f"setblock {at(D)} dispenser[facing={facing}]{{Items:[{{Slot:0b,{tool}}}]}}")
+    if facing != "up": c(f"setblock {at(add(D, (0, 1, 0)))} glass")
+    c(f"setblock {at(P)} {button}")
+
+    feet = {"down": F, "up": F + 2}.get(facing, F + 1)
+    if kind == "mine": c(f"setblock {at(T)} stone")
+    if kind == "bucket": c(f"setblock {at(T)} water")
+    if kind == "till": c(f"setblock {at(T)} dirt")
+    if kind == "shear": c(f"summon sheep {T[0] + 0.5} {feet} {T[2] + 0.5} {{PersistenceRequired:1b}}")
+    if kind == "attack": c(f"summon zombie {T[0] + 0.5} {feet} {T[2] + 0.5} {{PersistenceRequired:1b,NoAI:1b}}")
+
+    expect = {"place": ["cobble placed"], "mine": ["stone mined,", "into barrel"], "bucket": ["water bucket", "into barrel"],
+              "shear": ["sheep sheared", "wool in barrel" if B else "(wool drops)"], "attack": ["zombie hit"],
+              "till": ["farmland"]}[kind]
+    behind = {"north": ((x, F, z + 1), 0), "east": ((x - 1, F, z), 4), "west": ((x + 1, F, z), 12),
+              "up": ((x, F, z + 1), 0), "down": ((x, F, z + 2), 0)}[facing]
+    sign(*behind[0], [f"{facing.upper()} {kind}"] + expect, rot=behind[1])
+
+    # Test: replace the button with a redstone block, then check and restore.
+    name = f"{facing} {kind}"
+    fire.append(f"setblock {at(P)} redstone_block")
+    box = f"x={T[0]},y={feet},z={T[2]},dx=0,dy=1,dz=0"
+    has = lambda id_: f'if data block {at(B)} Items[{{id:"minecraft:{id_}"}}]'
+    if kind == "place": conds = [f"if block {at(T)} cobblestone"]
+    elif kind == "mine": conds = [f"if block {at(T)} air", has("cobblestone")]
+    elif kind == "bucket": conds = [f"if block {at(T)} air", has("water_bucket")]
+    elif kind == "shear": conds = [f"if entity @e[type=sheep,{box},nbt={{Sheared:1b}}]"] + ([has("white_wool")] if B else [])
+    elif kind == "attack": conds = ["if score #h sd matches ..19"]
+    else: conds = [f"if block {at(T)} farmland"]
+    check.append(f"setblock {at(P)} {button}")
+    check.append("scoreboard players set #ok sd 0")
+    if kind == "attack":
+        check.append(f"scoreboard players set #h sd 20")
+        check.append(f"execute store result score #h sd run data get entity @e[type=zombie,{box},limit=1] Health")
+    check.append("execute " + " ".join(conds) + " run scoreboard players set #ok sd 1")
+    check.append(f'execute if score #ok sd matches 1 run tellraw @a {{"text":"PASS {name}","color":"green"}}')
+    check.append(f'execute if score #ok sd matches 0 run tellraw @a {{"text":"FAIL {name}","color":"red"}}')
+    check.append("execute if score #ok sd matches 1 run scoreboard players add #pass sd 1")
+    check.append(f"scoreboard players operation {facing}_{kind} sdr = #ok sd")  # readable from the console
+
+sign(-4, F, 71, ["== Facing ==", "other directions;", "/function", "sdtest:facing_test"])
+for r, facing in enumerate(["north", "east", "west", "up", "down"]):
+    z = 76 + 12 * r
+    sign(-4, F, z - 1, ["== Facing " + facing + " =="])
+    for i, kind in enumerate(KINDS):
+        if facing == "down" and kind == "till": continue   # farmland under a block reverts; by design
+        fstation(i, z, facing, kind)
+
 # Clearing the old stations pops buttons and signs off as items; remove them.
 c("kill @e[type=item,x=-40,y=-64,z=-12,dx=120,dy=24,dz=100]")
 c(f"setworldspawn 0 {F} -6")
@@ -212,4 +296,11 @@ c('tellraw @a {"text":"SmartDispensers test stations built.","color":"green"}')
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, "w").write("\n".join(cmds) + "\n")
+fdir = os.path.dirname(OUT)
+open(os.path.join(fdir, "facing_test.mcfunction"), "w").write("\n".join(
+    ["scoreboard objectives add sd dummy", "scoreboard objectives add sdr dummy", "scoreboard players reset * sdr", "scoreboard players set #pass sd 0"] + fire
+    + ["schedule function sdtest:facing_check 30t"]) + "\n")
+open(os.path.join(fdir, "facing_check.mcfunction"), "w").write("\n".join(check + [
+    f'tellraw @a [{{"text":"Facing test: "}},{{"score":{{"name":"#pass","objective":"sd"}}}},{{"text":" of {len(fire)} passed. Rebuild with /function sdtest:build before running it again."}}]'
+]) + "\n")
 print(len(cmds), "commands")

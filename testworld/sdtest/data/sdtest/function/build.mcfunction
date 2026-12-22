@@ -1,3 +1,4 @@
+forceload add -44 -16 84 150
 kill @e[type=!player,x=-140,y=-64,z=-112,dx=320,dy=40,dz=300]
 fill -40 -60 -12 -21 -54 7 air
 fill -40 -61 -12 -21 -61 7 grass_block
@@ -9,6 +10,12 @@ fill -40 -60 48 -21 -54 67 air
 fill -40 -61 48 -21 -61 67 grass_block
 fill -40 -60 68 -21 -54 87 air
 fill -40 -61 68 -21 -61 87 grass_block
+fill -40 -60 88 -21 -54 107 air
+fill -40 -61 88 -21 -61 107 grass_block
+fill -40 -60 108 -21 -54 127 air
+fill -40 -61 108 -21 -61 127 grass_block
+fill -40 -60 128 -21 -54 147 air
+fill -40 -61 128 -21 -61 147 grass_block
 fill -20 -60 -12 -1 -54 7 air
 fill -20 -61 -12 -1 -61 7 grass_block
 fill -20 -60 8 -1 -54 27 air
@@ -19,6 +26,12 @@ fill -20 -60 48 -1 -54 67 air
 fill -20 -61 48 -1 -61 67 grass_block
 fill -20 -60 68 -1 -54 87 air
 fill -20 -61 68 -1 -61 87 grass_block
+fill -20 -60 88 -1 -54 107 air
+fill -20 -61 88 -1 -61 107 grass_block
+fill -20 -60 108 -1 -54 127 air
+fill -20 -61 108 -1 -61 127 grass_block
+fill -20 -60 128 -1 -54 147 air
+fill -20 -61 128 -1 -61 147 grass_block
 fill 0 -60 -12 19 -54 7 air
 fill 0 -61 -12 19 -61 7 grass_block
 fill 0 -60 8 19 -54 27 air
@@ -29,6 +42,12 @@ fill 0 -60 48 19 -54 67 air
 fill 0 -61 48 19 -61 67 grass_block
 fill 0 -60 68 19 -54 87 air
 fill 0 -61 68 19 -61 87 grass_block
+fill 0 -60 88 19 -54 107 air
+fill 0 -61 88 19 -61 107 grass_block
+fill 0 -60 108 19 -54 127 air
+fill 0 -61 108 19 -61 127 grass_block
+fill 0 -60 128 19 -54 147 air
+fill 0 -61 128 19 -61 147 grass_block
 fill 20 -60 -12 39 -54 7 air
 fill 20 -61 -12 39 -61 7 grass_block
 fill 20 -60 8 39 -54 27 air
@@ -39,6 +58,12 @@ fill 20 -60 48 39 -54 67 air
 fill 20 -61 48 39 -61 67 grass_block
 fill 20 -60 68 39 -54 87 air
 fill 20 -61 68 39 -61 87 grass_block
+fill 20 -60 88 39 -54 107 air
+fill 20 -61 88 39 -61 107 grass_block
+fill 20 -60 108 39 -54 127 air
+fill 20 -61 108 39 -61 127 grass_block
+fill 20 -60 128 39 -54 147 air
+fill 20 -61 128 39 -61 147 grass_block
 fill 40 -60 -12 59 -54 7 air
 fill 40 -61 -12 59 -61 7 grass_block
 fill 40 -60 8 59 -54 27 air
@@ -49,6 +74,12 @@ fill 40 -60 48 59 -54 67 air
 fill 40 -61 48 59 -61 67 grass_block
 fill 40 -60 68 59 -54 87 air
 fill 40 -61 68 59 -61 87 grass_block
+fill 40 -60 88 59 -54 107 air
+fill 40 -61 88 59 -61 107 grass_block
+fill 40 -60 108 59 -54 127 air
+fill 40 -61 108 59 -61 127 grass_block
+fill 40 -60 128 59 -54 147 air
+fill 40 -61 128 59 -61 147 grass_block
 fill 60 -60 -12 79 -54 7 air
 fill 60 -61 -12 79 -61 7 grass_block
 fill 60 -60 8 79 -54 27 air
@@ -59,6 +90,12 @@ fill 60 -60 48 79 -54 67 air
 fill 60 -61 48 79 -61 67 grass_block
 fill 60 -60 68 79 -54 87 air
 fill 60 -61 68 79 -61 87 grass_block
+fill 60 -60 88 79 -54 107 air
+fill 60 -61 88 79 -61 107 grass_block
+fill 60 -60 108 79 -54 127 air
+fill 60 -61 108 79 -61 127 grass_block
+fill 60 -60 128 79 -54 147 air
+fill 60 -61 128 79 -61 147 grass_block
 setblock -4 -60 -1 oak_sign[rotation=8]{front_text:{messages:["== Placing ==","","",""]}}
 setblock 0 -60 0 barrel[facing=north]
 setblock 0 -59 0 dispenser[facing=south]{Items:[{Slot:0b,id:"minecraft:shulker_box",count:1,components:{"minecraft:container":[{slot:0,item:{id:"minecraft:diamond",count:16}}]}}]}
@@ -832,6 +869,395 @@ fill -35 -58 37 -35 -58 38 glass
 fill -37 -58 38 -35 -58 38 glass
 fill -36 -60 37 -36 -60 37 stone
 summon creeper -35.5 -59 37.5 {PersistenceRequired:1b,NoAI:1b}
+setblock -4 -60 71 oak_sign[rotation=8]{front_text:{messages:["== Facing ==","other directions;","/function","sdtest:facing_test"]}}
+setblock -4 -60 75 oak_sign[rotation=8]{front_text:{messages:["== Facing north ==","","",""]}}
+setblock 1 -59 75 glass
+setblock 1 -58 75 glass
+setblock -1 -59 75 glass
+setblock -1 -58 75 glass
+setblock 0 -59 74 glass
+setblock 0 -58 74 glass
+setblock 0 -60 75 stone
+setblock 0 -60 76 barrel[facing=north]
+setblock 0 -59 76 dispenser[facing=north]{Items:[{Slot:0b,id:"minecraft:cobblestone",count:16}]}
+setblock 0 -58 76 glass
+setblock -1 -59 76 stone_button[face=wall,facing=west]
+setblock 0 -60 77 oak_sign[rotation=0]{front_text:{messages:["NORTH place","cobble placed","",""]}}
+setblock 6 -59 75 glass
+setblock 6 -58 75 glass
+setblock 4 -59 75 glass
+setblock 4 -58 75 glass
+setblock 5 -59 74 glass
+setblock 5 -58 74 glass
+setblock 5 -60 75 stone
+setblock 5 -60 76 barrel[facing=north]
+setblock 5 -59 76 dispenser[facing=north]{Items:[{Slot:0b,id:"minecraft:iron_pickaxe",count:1}]}
+setblock 5 -58 76 glass
+setblock 4 -59 76 stone_button[face=wall,facing=west]
+setblock 5 -59 75 stone
+setblock 5 -60 77 oak_sign[rotation=0]{front_text:{messages:["NORTH mine","stone mined,","into barrel",""]}}
+setblock 11 -59 75 glass
+setblock 11 -58 75 glass
+setblock 9 -59 75 glass
+setblock 9 -58 75 glass
+setblock 10 -59 74 glass
+setblock 10 -58 74 glass
+setblock 10 -60 75 stone
+setblock 10 -60 76 barrel[facing=north]
+setblock 10 -59 76 dispenser[facing=north]{Items:[{Slot:0b,id:"minecraft:bucket",count:4}]}
+setblock 10 -58 76 glass
+setblock 9 -59 76 stone_button[face=wall,facing=west]
+setblock 10 -59 75 water
+setblock 10 -60 77 oak_sign[rotation=0]{front_text:{messages:["NORTH bucket","water bucket","into barrel",""]}}
+setblock 16 -59 75 glass
+setblock 16 -58 75 glass
+setblock 14 -59 75 glass
+setblock 14 -58 75 glass
+setblock 15 -59 74 glass
+setblock 15 -58 74 glass
+setblock 15 -57 75 stone
+setblock 15 -60 75 stone
+setblock 15 -60 76 barrel[facing=north]
+setblock 15 -59 76 dispenser[facing=north]{Items:[{Slot:0b,id:"minecraft:shears",count:1}]}
+setblock 15 -58 76 glass
+setblock 14 -59 76 stone_button[face=wall,facing=west]
+summon sheep 15.5 -59 75.5 {PersistenceRequired:1b}
+setblock 15 -60 77 oak_sign[rotation=0]{front_text:{messages:["NORTH shear","sheep sheared","wool in barrel",""]}}
+setblock 21 -59 75 glass
+setblock 21 -58 75 glass
+setblock 19 -59 75 glass
+setblock 19 -58 75 glass
+setblock 20 -59 74 glass
+setblock 20 -58 74 glass
+setblock 20 -57 75 stone
+setblock 20 -60 75 stone
+setblock 20 -60 76 barrel[facing=north]
+setblock 20 -59 76 dispenser[facing=north]{Items:[{Slot:0b,id:"minecraft:iron_sword",count:1}]}
+setblock 20 -58 76 glass
+setblock 19 -59 76 stone_button[face=wall,facing=west]
+summon zombie 20.5 -59 75.5 {PersistenceRequired:1b,NoAI:1b}
+setblock 20 -60 77 oak_sign[rotation=0]{front_text:{messages:["NORTH attack","zombie hit","",""]}}
+setblock 26 -59 75 glass
+setblock 26 -58 75 glass
+setblock 24 -59 75 glass
+setblock 24 -58 75 glass
+setblock 25 -59 74 glass
+setblock 25 -58 74 glass
+setblock 25 -60 75 stone
+setblock 25 -60 76 barrel[facing=north]
+setblock 25 -59 76 dispenser[facing=north]{Items:[{Slot:0b,id:"minecraft:iron_hoe",count:1}]}
+setblock 25 -58 76 glass
+setblock 24 -59 76 stone_button[face=wall,facing=west]
+setblock 25 -59 75 dirt
+setblock 25 -60 77 oak_sign[rotation=0]{front_text:{messages:["NORTH till","farmland","",""]}}
+setblock -4 -60 87 oak_sign[rotation=8]{front_text:{messages:["== Facing east ==","","",""]}}
+setblock 2 -59 88 glass
+setblock 2 -58 88 glass
+setblock 1 -59 89 glass
+setblock 1 -58 89 glass
+setblock 1 -59 87 glass
+setblock 1 -58 87 glass
+setblock 1 -60 88 stone
+setblock 0 -60 88 barrel[facing=north]
+setblock 0 -59 88 dispenser[facing=east]{Items:[{Slot:0b,id:"minecraft:cobblestone",count:16}]}
+setblock 0 -58 88 glass
+setblock 0 -59 87 stone_button[face=wall,facing=north]
+setblock -1 -60 88 oak_sign[rotation=4]{front_text:{messages:["EAST place","cobble placed","",""]}}
+setblock 7 -59 88 glass
+setblock 7 -58 88 glass
+setblock 6 -59 89 glass
+setblock 6 -58 89 glass
+setblock 6 -59 87 glass
+setblock 6 -58 87 glass
+setblock 6 -60 88 stone
+setblock 5 -60 88 barrel[facing=north]
+setblock 5 -59 88 dispenser[facing=east]{Items:[{Slot:0b,id:"minecraft:iron_pickaxe",count:1}]}
+setblock 5 -58 88 glass
+setblock 5 -59 87 stone_button[face=wall,facing=north]
+setblock 6 -59 88 stone
+setblock 4 -60 88 oak_sign[rotation=4]{front_text:{messages:["EAST mine","stone mined,","into barrel",""]}}
+setblock 12 -59 88 glass
+setblock 12 -58 88 glass
+setblock 11 -59 89 glass
+setblock 11 -58 89 glass
+setblock 11 -59 87 glass
+setblock 11 -58 87 glass
+setblock 11 -60 88 stone
+setblock 10 -60 88 barrel[facing=north]
+setblock 10 -59 88 dispenser[facing=east]{Items:[{Slot:0b,id:"minecraft:bucket",count:4}]}
+setblock 10 -58 88 glass
+setblock 10 -59 87 stone_button[face=wall,facing=north]
+setblock 11 -59 88 water
+setblock 9 -60 88 oak_sign[rotation=4]{front_text:{messages:["EAST bucket","water bucket","into barrel",""]}}
+setblock 17 -59 88 glass
+setblock 17 -58 88 glass
+setblock 16 -59 89 glass
+setblock 16 -58 89 glass
+setblock 16 -59 87 glass
+setblock 16 -58 87 glass
+setblock 16 -57 88 stone
+setblock 16 -60 88 stone
+setblock 15 -60 88 barrel[facing=north]
+setblock 15 -59 88 dispenser[facing=east]{Items:[{Slot:0b,id:"minecraft:shears",count:1}]}
+setblock 15 -58 88 glass
+setblock 15 -59 87 stone_button[face=wall,facing=north]
+summon sheep 16.5 -59 88.5 {PersistenceRequired:1b}
+setblock 14 -60 88 oak_sign[rotation=4]{front_text:{messages:["EAST shear","sheep sheared","wool in barrel",""]}}
+setblock 22 -59 88 glass
+setblock 22 -58 88 glass
+setblock 21 -59 89 glass
+setblock 21 -58 89 glass
+setblock 21 -59 87 glass
+setblock 21 -58 87 glass
+setblock 21 -57 88 stone
+setblock 21 -60 88 stone
+setblock 20 -60 88 barrel[facing=north]
+setblock 20 -59 88 dispenser[facing=east]{Items:[{Slot:0b,id:"minecraft:iron_sword",count:1}]}
+setblock 20 -58 88 glass
+setblock 20 -59 87 stone_button[face=wall,facing=north]
+summon zombie 21.5 -59 88.5 {PersistenceRequired:1b,NoAI:1b}
+setblock 19 -60 88 oak_sign[rotation=4]{front_text:{messages:["EAST attack","zombie hit","",""]}}
+setblock 27 -59 88 glass
+setblock 27 -58 88 glass
+setblock 26 -59 89 glass
+setblock 26 -58 89 glass
+setblock 26 -59 87 glass
+setblock 26 -58 87 glass
+setblock 26 -60 88 stone
+setblock 25 -60 88 barrel[facing=north]
+setblock 25 -59 88 dispenser[facing=east]{Items:[{Slot:0b,id:"minecraft:iron_hoe",count:1}]}
+setblock 25 -58 88 glass
+setblock 25 -59 87 stone_button[face=wall,facing=north]
+setblock 26 -59 88 dirt
+setblock 24 -60 88 oak_sign[rotation=4]{front_text:{messages:["EAST till","farmland","",""]}}
+setblock -4 -60 99 oak_sign[rotation=8]{front_text:{messages:["== Facing west ==","","",""]}}
+setblock -2 -59 100 glass
+setblock -2 -58 100 glass
+setblock -1 -59 101 glass
+setblock -1 -58 101 glass
+setblock -1 -59 99 glass
+setblock -1 -58 99 glass
+setblock -1 -60 100 stone
+setblock 0 -60 100 barrel[facing=north]
+setblock 0 -59 100 dispenser[facing=west]{Items:[{Slot:0b,id:"minecraft:cobblestone",count:16}]}
+setblock 0 -58 100 glass
+setblock 0 -59 99 stone_button[face=wall,facing=north]
+setblock 1 -60 100 oak_sign[rotation=12]{front_text:{messages:["WEST place","cobble placed","",""]}}
+setblock 3 -59 100 glass
+setblock 3 -58 100 glass
+setblock 4 -59 101 glass
+setblock 4 -58 101 glass
+setblock 4 -59 99 glass
+setblock 4 -58 99 glass
+setblock 4 -60 100 stone
+setblock 5 -60 100 barrel[facing=north]
+setblock 5 -59 100 dispenser[facing=west]{Items:[{Slot:0b,id:"minecraft:iron_pickaxe",count:1}]}
+setblock 5 -58 100 glass
+setblock 5 -59 99 stone_button[face=wall,facing=north]
+setblock 4 -59 100 stone
+setblock 6 -60 100 oak_sign[rotation=12]{front_text:{messages:["WEST mine","stone mined,","into barrel",""]}}
+setblock 8 -59 100 glass
+setblock 8 -58 100 glass
+setblock 9 -59 101 glass
+setblock 9 -58 101 glass
+setblock 9 -59 99 glass
+setblock 9 -58 99 glass
+setblock 9 -60 100 stone
+setblock 10 -60 100 barrel[facing=north]
+setblock 10 -59 100 dispenser[facing=west]{Items:[{Slot:0b,id:"minecraft:bucket",count:4}]}
+setblock 10 -58 100 glass
+setblock 10 -59 99 stone_button[face=wall,facing=north]
+setblock 9 -59 100 water
+setblock 11 -60 100 oak_sign[rotation=12]{front_text:{messages:["WEST bucket","water bucket","into barrel",""]}}
+setblock 13 -59 100 glass
+setblock 13 -58 100 glass
+setblock 14 -59 101 glass
+setblock 14 -58 101 glass
+setblock 14 -59 99 glass
+setblock 14 -58 99 glass
+setblock 14 -57 100 stone
+setblock 14 -60 100 stone
+setblock 15 -60 100 barrel[facing=north]
+setblock 15 -59 100 dispenser[facing=west]{Items:[{Slot:0b,id:"minecraft:shears",count:1}]}
+setblock 15 -58 100 glass
+setblock 15 -59 99 stone_button[face=wall,facing=north]
+summon sheep 14.5 -59 100.5 {PersistenceRequired:1b}
+setblock 16 -60 100 oak_sign[rotation=12]{front_text:{messages:["WEST shear","sheep sheared","wool in barrel",""]}}
+setblock 18 -59 100 glass
+setblock 18 -58 100 glass
+setblock 19 -59 101 glass
+setblock 19 -58 101 glass
+setblock 19 -59 99 glass
+setblock 19 -58 99 glass
+setblock 19 -57 100 stone
+setblock 19 -60 100 stone
+setblock 20 -60 100 barrel[facing=north]
+setblock 20 -59 100 dispenser[facing=west]{Items:[{Slot:0b,id:"minecraft:iron_sword",count:1}]}
+setblock 20 -58 100 glass
+setblock 20 -59 99 stone_button[face=wall,facing=north]
+summon zombie 19.5 -59 100.5 {PersistenceRequired:1b,NoAI:1b}
+setblock 21 -60 100 oak_sign[rotation=12]{front_text:{messages:["WEST attack","zombie hit","",""]}}
+setblock 23 -59 100 glass
+setblock 23 -58 100 glass
+setblock 24 -59 101 glass
+setblock 24 -58 101 glass
+setblock 24 -59 99 glass
+setblock 24 -58 99 glass
+setblock 24 -60 100 stone
+setblock 25 -60 100 barrel[facing=north]
+setblock 25 -59 100 dispenser[facing=west]{Items:[{Slot:0b,id:"minecraft:iron_hoe",count:1}]}
+setblock 25 -58 100 glass
+setblock 25 -59 99 stone_button[face=wall,facing=north]
+setblock 24 -59 100 dirt
+setblock 26 -60 100 oak_sign[rotation=12]{front_text:{messages:["WEST till","farmland","",""]}}
+setblock -4 -60 111 oak_sign[rotation=8]{front_text:{messages:["== Facing up ==","","",""]}}
+setblock 1 -58 112 glass
+setblock 1 -57 112 glass
+setblock -1 -58 112 glass
+setblock -1 -57 112 glass
+setblock 0 -58 113 glass
+setblock 0 -57 113 glass
+setblock 0 -58 111 glass
+setblock 0 -57 111 glass
+setblock 0 -60 112 barrel[facing=north]
+setblock 0 -59 112 dispenser[facing=up]{Items:[{Slot:0b,id:"minecraft:cobblestone",count:16}]}
+setblock -1 -59 112 stone_button[face=wall,facing=west]
+setblock 0 -60 113 oak_sign[rotation=0]{front_text:{messages:["UP place","cobble placed","",""]}}
+setblock 6 -58 112 glass
+setblock 6 -57 112 glass
+setblock 4 -58 112 glass
+setblock 4 -57 112 glass
+setblock 5 -58 113 glass
+setblock 5 -57 113 glass
+setblock 5 -58 111 glass
+setblock 5 -57 111 glass
+setblock 5 -60 112 barrel[facing=north]
+setblock 5 -59 112 dispenser[facing=up]{Items:[{Slot:0b,id:"minecraft:iron_pickaxe",count:1}]}
+setblock 4 -59 112 stone_button[face=wall,facing=west]
+setblock 5 -58 112 stone
+setblock 5 -60 113 oak_sign[rotation=0]{front_text:{messages:["UP mine","stone mined,","into barrel",""]}}
+setblock 11 -58 112 glass
+setblock 11 -57 112 glass
+setblock 9 -58 112 glass
+setblock 9 -57 112 glass
+setblock 10 -58 113 glass
+setblock 10 -57 113 glass
+setblock 10 -58 111 glass
+setblock 10 -57 111 glass
+setblock 10 -60 112 barrel[facing=north]
+setblock 10 -59 112 dispenser[facing=up]{Items:[{Slot:0b,id:"minecraft:bucket",count:4}]}
+setblock 9 -59 112 stone_button[face=wall,facing=west]
+setblock 10 -58 112 water
+setblock 10 -60 113 oak_sign[rotation=0]{front_text:{messages:["UP bucket","water bucket","into barrel",""]}}
+setblock 16 -58 112 glass
+setblock 16 -57 112 glass
+setblock 14 -58 112 glass
+setblock 14 -57 112 glass
+setblock 15 -58 113 glass
+setblock 15 -57 113 glass
+setblock 15 -58 111 glass
+setblock 15 -57 111 glass
+setblock 15 -56 112 stone
+setblock 15 -60 112 barrel[facing=north]
+setblock 15 -59 112 dispenser[facing=up]{Items:[{Slot:0b,id:"minecraft:shears",count:1}]}
+setblock 14 -59 112 stone_button[face=wall,facing=west]
+summon sheep 15.5 -58 112.5 {PersistenceRequired:1b}
+setblock 15 -60 113 oak_sign[rotation=0]{front_text:{messages:["UP shear","sheep sheared","wool in barrel",""]}}
+setblock 21 -58 112 glass
+setblock 21 -57 112 glass
+setblock 19 -58 112 glass
+setblock 19 -57 112 glass
+setblock 20 -58 113 glass
+setblock 20 -57 113 glass
+setblock 20 -58 111 glass
+setblock 20 -57 111 glass
+setblock 20 -56 112 stone
+setblock 20 -60 112 barrel[facing=north]
+setblock 20 -59 112 dispenser[facing=up]{Items:[{Slot:0b,id:"minecraft:iron_sword",count:1}]}
+setblock 19 -59 112 stone_button[face=wall,facing=west]
+summon zombie 20.5 -58 112.5 {PersistenceRequired:1b,NoAI:1b}
+setblock 20 -60 113 oak_sign[rotation=0]{front_text:{messages:["UP attack","zombie hit","",""]}}
+setblock 26 -58 112 glass
+setblock 26 -57 112 glass
+setblock 24 -58 112 glass
+setblock 24 -57 112 glass
+setblock 25 -58 113 glass
+setblock 25 -57 113 glass
+setblock 25 -58 111 glass
+setblock 25 -57 111 glass
+setblock 25 -60 112 barrel[facing=north]
+setblock 25 -59 112 dispenser[facing=up]{Items:[{Slot:0b,id:"minecraft:iron_hoe",count:1}]}
+setblock 24 -59 112 stone_button[face=wall,facing=west]
+setblock 25 -58 112 dirt
+setblock 25 -60 113 oak_sign[rotation=0]{front_text:{messages:["UP till","farmland","",""]}}
+setblock -4 -60 123 oak_sign[rotation=8]{front_text:{messages:["== Facing down ==","","",""]}}
+setblock 1 -60 124 glass
+setblock 1 -59 124 glass
+setblock -1 -60 124 glass
+setblock -1 -59 124 glass
+setblock 0 -60 125 glass
+setblock 0 -59 125 glass
+setblock 0 -60 123 glass
+setblock 0 -59 123 glass
+setblock 0 -60 124 barrel[facing=north]
+setblock 0 -58 124 dispenser[facing=down]{Items:[{Slot:0b,id:"minecraft:cobblestone",count:16}]}
+setblock 0 -57 124 glass
+setblock -1 -58 124 stone_button[face=wall,facing=west]
+setblock 0 -60 126 oak_sign[rotation=0]{front_text:{messages:["DOWN place","cobble placed","",""]}}
+setblock 6 -60 124 glass
+setblock 6 -59 124 glass
+setblock 4 -60 124 glass
+setblock 4 -59 124 glass
+setblock 5 -60 125 glass
+setblock 5 -59 125 glass
+setblock 5 -60 123 glass
+setblock 5 -59 123 glass
+setblock 5 -60 124 barrel[facing=north]
+setblock 5 -58 124 dispenser[facing=down]{Items:[{Slot:0b,id:"minecraft:iron_pickaxe",count:1}]}
+setblock 5 -57 124 glass
+setblock 4 -58 124 stone_button[face=wall,facing=west]
+setblock 5 -59 124 stone
+setblock 5 -60 126 oak_sign[rotation=0]{front_text:{messages:["DOWN mine","stone mined,","into barrel",""]}}
+setblock 11 -60 124 glass
+setblock 11 -59 124 glass
+setblock 9 -60 124 glass
+setblock 9 -59 124 glass
+setblock 10 -60 125 glass
+setblock 10 -59 125 glass
+setblock 10 -60 123 glass
+setblock 10 -59 123 glass
+setblock 10 -60 124 barrel[facing=north]
+setblock 10 -58 124 dispenser[facing=down]{Items:[{Slot:0b,id:"minecraft:bucket",count:4}]}
+setblock 10 -57 124 glass
+setblock 9 -58 124 stone_button[face=wall,facing=west]
+setblock 10 -59 124 water
+setblock 10 -60 126 oak_sign[rotation=0]{front_text:{messages:["DOWN bucket","water bucket","into barrel",""]}}
+setblock 16 -60 124 glass
+setblock 16 -59 124 glass
+setblock 14 -60 124 glass
+setblock 14 -59 124 glass
+setblock 15 -60 125 glass
+setblock 15 -59 125 glass
+setblock 15 -60 123 glass
+setblock 15 -59 123 glass
+setblock 15 -58 124 dispenser[facing=down]{Items:[{Slot:0b,id:"minecraft:shears",count:1}]}
+setblock 15 -57 124 glass
+setblock 14 -58 124 stone_button[face=wall,facing=west]
+summon sheep 15.5 -60 124.5 {PersistenceRequired:1b}
+setblock 15 -60 126 oak_sign[rotation=0]{front_text:{messages:["DOWN shear","sheep sheared","(wool drops)",""]}}
+setblock 21 -60 124 glass
+setblock 21 -59 124 glass
+setblock 19 -60 124 glass
+setblock 19 -59 124 glass
+setblock 20 -60 125 glass
+setblock 20 -59 125 glass
+setblock 20 -60 123 glass
+setblock 20 -59 123 glass
+setblock 20 -58 124 dispenser[facing=down]{Items:[{Slot:0b,id:"minecraft:iron_sword",count:1}]}
+setblock 20 -57 124 glass
+setblock 19 -58 124 stone_button[face=wall,facing=west]
+summon zombie 20.5 -60 124.5 {PersistenceRequired:1b,NoAI:1b}
+setblock 20 -60 126 oak_sign[rotation=0]{front_text:{messages:["DOWN attack","zombie hit","",""]}}
 kill @e[type=item,x=-40,y=-64,z=-12,dx=120,dy=24,dz=100]
 setworldspawn 0 -60 -6
 tellraw @a {"text":"SmartDispensers test stations built.","color":"green"}
