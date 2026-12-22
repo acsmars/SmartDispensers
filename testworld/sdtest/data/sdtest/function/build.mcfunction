@@ -339,7 +339,7 @@ setblock 32 -60 24 barrel[facing=north]
 setblock 32 -59 24 dispenser[facing=south]{Items:[{Slot:0b,id:"minecraft:wheat",count:8}]}
 setblock 31 -59 24 stone_button[face=wall,facing=west]
 setblock 32 -58 24 glass
-setblock 32 -60 23 oak_sign[rotation=8]{front_text:{messages:["2 cows+wheat","hearts; press","again for","the 2nd cow"]}}
+setblock 32 -60 23 oak_sign[rotation=8]{front_text:{messages:["2 cows+wheat","one press:","both in love,","a calf"]}}
 setblock 32 -60 25 stone
 fill 31 -59 25 31 -59 27 glass
 fill 33 -59 25 33 -59 27 glass
@@ -354,7 +354,7 @@ setblock 36 -60 24 barrel[facing=north]
 setblock 36 -59 24 dispenser[facing=south]{Items:[{Slot:0b,id:"minecraft:wheat_seeds",count:8}]}
 setblock 35 -59 24 stone_button[face=wall,facing=west]
 setblock 36 -58 24 glass
-setblock 36 -60 23 oak_sign[rotation=8]{front_text:{messages:["2 chickens","breed (no","farmland here)",""]}}
+setblock 36 -60 23 oak_sign[rotation=8]{front_text:{messages:["2 chickens","one press:","a chick",""]}}
 setblock 36 -60 25 stone
 fill 35 -59 25 35 -59 27 glass
 fill 37 -59 25 37 -59 27 glass
@@ -369,7 +369,7 @@ setblock 40 -60 24 barrel[facing=north]
 setblock 40 -59 24 dispenser[facing=south]{Items:[{Slot:0b,id:"minecraft:carrot",count:8}]}
 setblock 39 -59 24 stone_button[face=wall,facing=west]
 setblock 40 -58 24 glass
-setblock 40 -60 23 oak_sign[rotation=8]{front_text:{messages:["2 pigs+carrot","breed","",""]}}
+setblock 40 -60 23 oak_sign[rotation=8]{front_text:{messages:["2 pigs+carrot","one press:","a piglet",""]}}
 setblock 40 -60 25 stone
 fill 39 -59 25 39 -59 27 glass
 fill 41 -59 25 41 -59 27 glass
