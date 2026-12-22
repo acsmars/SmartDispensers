@@ -14,7 +14,7 @@ the checklist in `TODO.md` can be tried by pressing a button.
 
 ## Layout
 
-Each station is a dispenser facing south with a button on top, a chest under it (where
+Each station is a dispenser facing south with a button on its west side and glass on top, a chest under it (where
 outputs go), and a sign saying what should happen. Rows run east from x = 0, spawn is just
 north of the first row:
 

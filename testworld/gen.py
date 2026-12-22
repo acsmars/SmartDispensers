@@ -33,7 +33,10 @@ def station(x, z, items, title, expect, target=None, floor="stone", chest=True, 
     else:
         c(f"setblock {x} {F} {z} stone")
     c(f"setblock {x} {F+1} {z} dispenser[facing=south]{{Items:[{inv}]}}")
-    c(f"setblock {x} {F+2} {z} stone_button[face=floor,facing=north]")
+    # Button on the dispenser's west face and glass on top: with a button on top, penned
+    # animals could jump onto the dispenser and walk off the back.
+    c(f"setblock {x-1} {F+1} {z} stone_button[face=wall,facing=west]")
+    c(f"setblock {x} {F+2} {z} glass")
     sign(x, F, z - 1, [title] + expect)
     if floor: c(f"setblock {x} {F} {z+1} {floor}")
     if target: c(f"setblock {x} {F+1} {z+1} {target}")
@@ -60,7 +63,7 @@ X = lambda i: i * 4
 ench = lambda d: '"minecraft:enchantments":{' + ",".join(f'"minecraft:{k}":{v}' for k, v in d.items()) + "}"
 
 # ---- clear the area -------------------------------------------------------------------
-c("kill @e[type=!player,x=-40,y=-64,z=-12,dx=120,dy=24,dz=100]")
+c("kill @e[type=!player,x=-140,y=-64,z=-112,dx=320,dy=40,dz=300]")  # wide, to catch escapees
 for x0 in range(-40, 80, 20):
     for z0 in range(-12, 88, 20):
         c(f"fill {x0} {F} {z0} {x0+19} {F+6} {z0+19} air")
