@@ -1,44 +1,47 @@
 package com.acsmars.smartdispensers.interactions;
 
-import com.acsmars.smartdispensers.SmartDispensers;
+import com.acsmars.smartdispensers.DispenseContext;
 import org.bukkit.Material;
+import org.bukkit.Sound;
+import org.bukkit.SoundCategory;
+import org.bukkit.Tag;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
-import org.bukkit.event.block.BlockDispenseEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.Plugin;
 
-import java.util.Arrays;
 import java.util.List;
 
+/**
+ * Tills the block in front, or the block below the empty space in front, like a hoe: grass, dirt
+ * and paths become farmland, coarse dirt becomes dirt, and rooted dirt becomes dirt and drops
+ * hanging roots. As in vanilla, the space above must be empty (the dispenser itself counts as
+ * empty, so a dispenser facing down onto dirt works).
+ */
 public class TillSoil implements Interaction {
 
-    final List<Material> hoes = Arrays.asList(Material.WOODEN_HOE, Material.STONE_HOE, Material.GOLDEN_HOE, Material.IRON_HOE, Material.DIAMOND_HOE, Material.NETHERITE_HOE);
-    final List<Material> tillAble = Arrays.asList(Material.GRASS_BLOCK, Material.DIRT, Material.DIRT_PATH);
-
     @Override
-    public boolean validInteraction(Plugin plugin, BlockDispenseEvent event, ItemStack sourceItem, Block targetBlock) {
-        return hoes.contains(sourceItem.getType());
-    }
+    public boolean apply(DispenseContext ctx, int slot, ItemStack item, InteractionType type) {
+        if (!Tag.ITEMS_HOES.isTagged(item.getType())) return false;
 
-    @Override
-    public boolean performInteraction(SmartDispensers plugin, BlockDispenseEvent event, ItemStack sourceItem, Block targetBlock) {
-        Block belowBlock = targetBlock.getRelative(BlockFace.DOWN);
-        Block blockToTill = null;
-        if (tillAble.contains(targetBlock.getType())) {
-            blockToTill = targetBlock;
-        } else if (tillAble.contains(belowBlock.getType())) {
-            blockToTill = belowBlock;
-        }
-        if (blockToTill != null) {
-            blockToTill.setType(Material.FARMLAND);
+        for (Block block : List.of(ctx.target, ctx.target.getRelative(BlockFace.DOWN))) {
+            if (block.equals(ctx.dispenser)) continue;
+            Block above = block.getRelative(BlockFace.UP);
+            if (!above.isEmpty() && !above.equals(ctx.dispenser)) continue;
+
+            Material result = switch (block.getType()) {
+                case GRASS_BLOCK, DIRT, DIRT_PATH -> Material.FARMLAND;
+                case COARSE_DIRT, ROOTED_DIRT -> Material.DIRT;
+                default -> null;
+            };
+            if (result == null) continue;
+
+            boolean rooted = block.getType() == Material.ROOTED_DIRT;
+            block.setType(result);
+            if (rooted) ctx.deliver(new ItemStack(Material.HANGING_ROOTS));
+            ctx.world().playSound(block.getLocation().add(0.5, 1, 0.5), Sound.ITEM_HOE_TILL, SoundCategory.BLOCKS, 1f, 1f);
+            ctx.wear(slot, 1, type);
             return true;
         }
         return false;
-    }
-
-    @Override
-    public InteractionType getInteractionType() {
-        return InteractionType.TILL_SOIL;
     }
 }

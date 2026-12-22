@@ -1,56 +1,36 @@
 package com.acsmars.smartdispensers.interactions;
 
-import com.acsmars.smartdispensers.SmartDispensers;
+import com.acsmars.smartdispensers.DispenseContext;
 import org.bukkit.Material;
-import org.bukkit.block.Block;
-import org.bukkit.block.Dispenser;
 import org.bukkit.entity.Creeper;
-import org.bukkit.entity.LivingEntity;
-import org.bukkit.event.block.BlockDispenseEvent;
+import org.bukkit.entity.Entity;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.Plugin;
 
-import java.util.Optional;
-import java.util.stream.Stream;
+import java.util.List;
 
-public class IgniteMob extends InteractionImpl implements Interaction {
+/**
+ * Flint and steel lights the fuse of a creeper in front, or else sets the nearest other mob on
+ * fire. If no mob is there, vanilla takes over (fires, TNT, portals, candles, campfires).
+ */
+public class IgniteMob implements Interaction {
 
-    private final int mobRange = 1;
-
-    @Override
-    public boolean validInteraction(Plugin plugin, BlockDispenseEvent event, ItemStack sourceItem, Block targetBlock) {
-        return (sourceItem.getType().equals(Material.FLINT_AND_STEEL));
-    }
+    private static final int FIRE_TICKS = 80;
 
     @Override
-    public boolean performInteraction(SmartDispensers plugin, BlockDispenseEvent event, ItemStack sourceItem, Block targetBlock) {
-        Stream<LivingEntity> possibleEntities = targetBlock.getWorld().getNearbyEntities(targetBlock.getLocation(), mobRange, mobRange, mobRange, x -> x instanceof LivingEntity)
-                .stream().map(x -> (LivingEntity) x);
-        Optional<LivingEntity> possibleEntity = possibleEntities.filter(x -> x instanceof Creeper).findAny();
-        if (!possibleEntity.isPresent()) {
-            possibleEntity = possibleEntity.stream().findFirst();
+    public boolean apply(DispenseContext ctx, int slot, ItemStack item, InteractionType type) {
+        if (item.getType() != Material.FLINT_AND_STEEL) return false;
+
+        List<Entity> mobs = ctx.entitiesInFront(0, e -> Targets.mayHarm(ctx.settings, e));
+        Entity chosen = mobs.stream().filter(e -> e instanceof Creeper c && !c.isIgnited()).findFirst()
+                .orElse(mobs.stream().filter(e -> !(e instanceof Creeper)).findFirst().orElse(null));
+        if (chosen == null) return false;
+
+        if (chosen instanceof Creeper creeper) {
+            creeper.ignite();
+        } else {
+            chosen.setFireTicks(Math.max(chosen.getFireTicks(), 0) + FIRE_TICKS);
         }
-
-        if (possibleEntity.isPresent()) {
-            LivingEntity entity = possibleEntity.get();
-            if (entity instanceof Creeper) {
-                Creeper creeper = (Creeper) entity;
-                creeper.ignite();
-            } else {
-                int newTicks = entity.getFireTicks() + 80;
-                entity.setFireTicks(newTicks);
-            }
-            if (Math.abs(random.nextInt() % 4) < 1) {
-                Dispenser dispenser = (Dispenser) event.getBlock().getState();
-                damageItem(plugin, dispenser.getInventory(), sourceItem);
-            }
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public InteractionType getInteractionType() {
-        return InteractionType.IGNITE_MOB;
+        ctx.wear(slot, 1, type);
+        return true;
     }
 }

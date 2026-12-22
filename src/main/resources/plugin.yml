@@ -1,4 +1,6 @@
 name: SmartDispensers
-version: 1.0
+version: ${project.version}
 main: com.acsmars.smartdispensers.SmartDispensers
-api-version: 1.21
+api-version: '26.3'
+author: acsmars
+description: Dispensers that use the tools and items inside them.

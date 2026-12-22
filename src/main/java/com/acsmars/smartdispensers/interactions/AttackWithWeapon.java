@@ -1,50 +1,94 @@
 package com.acsmars.smartdispensers.interactions;
 
-import com.acsmars.smartdispensers.SmartDispensers;
-import org.bukkit.block.Block;
-import org.bukkit.entity.Ageable;
+import com.acsmars.smartdispensers.DispenseContext;
+import io.papermc.paper.datacomponent.DataComponentTypes;
+import io.papermc.paper.datacomponent.item.ItemAttributeModifiers;
+import io.papermc.paper.datacomponent.item.Weapon;
+import org.bukkit.GameMode;
+import org.bukkit.Location;
+import org.bukkit.Tag;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeModifier;
+import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
-import org.bukkit.event.block.BlockDispenseEvent;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.Plugin;
 
+import java.util.Comparator;
 import java.util.List;
-import java.util.stream.Collectors;
 
+/**
+ * Hits mobs in front with the weapon. Damage comes from the item's own attack-damage attribute
+ * (so copper, spears and the mace work) plus Sharpness, Smite, Bane of Arthropods and Impaling;
+ * Fire Aspect sets the target on fire. Up to 16 mobs are hit per activation.
+ * Looting comes from the credited player's own held weapon (vanilla behaviour), not from the
+ * dispenser's weapon.
+ */
 public class AttackWithWeapon implements Interaction {
-    @Override
-    public boolean validInteraction(Plugin plugin, BlockDispenseEvent event, ItemStack sourceItem, Block targetBlock) {
-        return WeaponStats.fromMaterial(sourceItem.getType()).isPresent();
-    }
+
+    private static final int MAX_VICTIMS = 16;
 
     @Override
-    public boolean performInteraction(SmartDispensers plugin, BlockDispenseEvent event, ItemStack sourceItem, Block targetBlock) {
-        List<LivingEntity> possibleVictims = targetBlock.getWorld().getNearbyEntities(targetBlock.getLocation(), 1, 1, 1, x -> x instanceof LivingEntity)
-                .stream()
-                .map(x -> (LivingEntity) x)
-                .filter(this::isAdult)
-                .limit(16).collect(Collectors.toList());
+    public boolean apply(DispenseContext ctx, int slot, ItemStack item, InteractionType type) {
+        double base = baseDamage(item);
+        if (base <= 1.0) return false;
 
-        if (WeaponStats.fromMaterial(sourceItem.getType()).isPresent()) {
-            boolean damagedEntity = false;
-            Player operator = targetBlock.getWorld().getNearbyEntities(targetBlock.getLocation(), 20, 20, 20, x -> x instanceof Player).stream().map(x -> (Player) x).findFirst().orElse(null);
-            for (LivingEntity victim : possibleVictims) {
-                // Find a player to attribute this damage to
-                victim.damage(WeaponStats.fromMaterial(sourceItem.getType()).get().damage, operator);
-                damagedEntity = true;
-            }
-            return damagedEntity;
+        List<LivingEntity> victims = ctx.entitiesInFront(0, e -> Targets.mayHarm(ctx.settings, e)).stream()
+                .map(e -> (LivingEntity) e).limit(MAX_VICTIMS).toList();
+        if (victims.isEmpty()) return false;
+
+        Player credit = ctx.settings.creditNearestPlayer() ? nearestPlayer(ctx) : null;
+        int fireAspect = item.getEnchantmentLevel(Enchantment.FIRE_ASPECT);
+        for (LivingEntity victim : victims) {
+            double damage = base + enchantmentBonus(item, victim);
+            if (credit != null) victim.damage(damage, credit);
+            else victim.damage(damage);
+            if (fireAspect > 0) victim.setFireTicks(Math.max(victim.getFireTicks(), 80 * fireAspect));
         }
-        return false;
+
+        Weapon weapon = item.getData(DataComponentTypes.WEAPON);
+        ctx.wear(slot, weapon != null ? weapon.itemDamagePerAttack() : 1, type);
+        return true;
     }
 
-    @Override
-    public InteractionType getInteractionType() {
-        return InteractionType.ATTACK_WITH_WEAPON;
+    /** 1 (bare hand) plus the item's main-hand attack-damage modifiers. */
+    static double baseDamage(ItemStack item) {
+        ItemAttributeModifiers modifiers = item.getData(DataComponentTypes.ATTRIBUTE_MODIFIERS);
+        if (modifiers == null) return 1.0;
+        double damage = 1.0;
+        for (ItemAttributeModifiers.Entry entry : modifiers.modifiers()) {
+            AttributeModifier modifier = entry.modifier();
+            if (entry.attribute() == Attribute.ATTACK_DAMAGE
+                    && modifier.getOperation() == AttributeModifier.Operation.ADD_NUMBER
+                    && entry.getGroup().test(EquipmentSlot.HAND)) {
+                damage += modifier.getAmount();
+            }
+        }
+        return damage;
     }
 
-    private boolean isAdult(LivingEntity entity) {
-        return !(entity instanceof Ageable) || ((Ageable) entity).isAdult();
+    static double enchantmentBonus(ItemStack item, LivingEntity victim) {
+        double bonus = 0;
+        int sharpness = item.getEnchantmentLevel(Enchantment.SHARPNESS);
+        if (sharpness > 0) bonus += 0.5 * sharpness + 0.5;
+        int smite = item.getEnchantmentLevel(Enchantment.SMITE);
+        if (smite > 0 && Tag.ENTITY_TYPES_SENSITIVE_TO_SMITE.isTagged(victim.getType())) bonus += 2.5 * smite;
+        int bane = item.getEnchantmentLevel(Enchantment.BANE_OF_ARTHROPODS);
+        if (bane > 0 && Tag.ENTITY_TYPES_SENSITIVE_TO_BANE_OF_ARTHROPODS.isTagged(victim.getType())) bonus += 2.5 * bane;
+        int impaling = item.getEnchantmentLevel(Enchantment.IMPALING);
+        if (impaling > 0 && Tag.ENTITY_TYPES_SENSITIVE_TO_IMPALING.isTagged(victim.getType())) bonus += 2.5 * impaling;
+        return bonus;
+    }
+
+    private static Player nearestPlayer(DispenseContext ctx) {
+        double radius = ctx.settings.creditRadius();
+        if (radius <= 0) return null;
+        Location center = ctx.targetCenter();
+        return ctx.world().getNearbyPlayers(center, radius).stream()
+                .filter(p -> p.getGameMode() == GameMode.SURVIVAL || p.getGameMode() == GameMode.ADVENTURE)
+                .min(Comparator.comparingDouble((Entity p) -> p.getLocation().distanceSquared(center)))
+                .orElse(null);
     }
 }
