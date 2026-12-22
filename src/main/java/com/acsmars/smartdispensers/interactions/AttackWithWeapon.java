@@ -1,6 +1,7 @@
 package com.acsmars.smartdispensers.interactions;
 
 import com.acsmars.smartdispensers.DispenseContext;
+import com.acsmars.smartdispensers.DropCapture;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.ItemAttributeModifiers;
 import io.papermc.paper.datacomponent.item.Weapon;
@@ -23,7 +24,8 @@ import java.util.List;
 /**
  * Hits mobs in front with the weapon. Damage comes from the item's own attack-damage attribute
  * (so copper, spears and the mace work) plus Sharpness, Smite, Bane of Arthropods and Impaling;
- * Fire Aspect sets the target on fire. Up to 16 mobs are hit per activation.
+ * Fire Aspect sets the target on fire. Up to 16 mobs are hit per activation. Item drops of mobs
+ * killed go to the output container (XP still drops as orbs).
  * With attack.looting-from-dispenser, Looting comes from the dispenser's weapon: vanilla reads
  * Looting from the killer's main hand when it rolls the drops, so the credited player holds a copy
  * of the weapon for the length of the hits and gets their own item back in the same tick.
@@ -47,16 +49,21 @@ public class AttackWithWeapon implements Interaction {
         PlayerInventory hands = credit != null && ctx.settings.lootingFromDispenser() ? credit.getInventory() : null;
         ItemStack held = hands != null ? hands.getItemInMainHand().clone() : null;
         if (hands != null) hands.setItemInMainHand(item.clone());
+        // Drops of mobs killed by these hits go to the output container, like every other output.
+        List<ItemStack> drops;
         try {
-            for (LivingEntity victim : victims) {
-                double damage = base + enchantmentBonus(item, victim);
-                if (credit != null) victim.damage(damage, credit);
-                else victim.damage(damage);
-                if (fireAspect > 0) victim.setFireTicks(Math.max(victim.getFireTicks(), 80 * fireAspect));
-            }
+            drops = DropCapture.capture(() -> {
+                for (LivingEntity victim : victims) {
+                    double damage = base + enchantmentBonus(item, victim);
+                    if (credit != null) victim.damage(damage, credit);
+                    else victim.damage(damage);
+                    if (fireAspect > 0) victim.setFireTicks(Math.max(victim.getFireTicks(), 80 * fireAspect));
+                }
+            });
         } finally {
             if (hands != null) hands.setItemInMainHand(held);
         }
+        ctx.deliver(drops);
 
         Weapon weapon = item.getData(DataComponentTypes.WEAPON);
         ctx.wear(slot, weapon != null ? weapon.itemDamagePerAttack() : 1, type);

@@ -99,6 +99,7 @@ Sorted by severity. Within a group the order is the planned work order.
 - Listed items stay in the dispenser when nothing applies; shears, flint and steel and tridents fall back to vanilla instead.
 - Output always tries the container below the dispenser first, then below the target, then drops.
 - Breaking needs the right tool (or an instant-break block). Crops are only harvested when ripe; stems never.
+- Item drops of mobs killed by a dispenser weapon go into the output container too (XP still drops as orbs). Austin's choice 2026-12-21.
 - Mined blocks and harvested crops now go into the output container like other outputs (the old plugin always dropped them). Found in testing 2026-12-21.
 - Hoes till from the side: the block in front, or the block one down in front (farm layout). As in vanilla, farmland and coarse dirt need air directly above, so facing straight down onto dirt does nothing (farmland under the dispenser would revert). Rooted dirt still works with a block above.
 - Swords and axes no longer hit players, armor stands, villagers, golems, pets or name-tagged mobs, and credit the nearest player.
@@ -116,14 +117,18 @@ Test world: `testworld/` (see its README). `[x]` = confirmed in game, with the d
 - [x] Full output barrel: nothing lost (2026-12-21).
 - [x] Skeleton horse and pig with a saddle (2026-12-21).
 - [ ] Strider and camel with a saddle (no station yet).
-- [x] Baby sheep and baby mooshroom (2026-12-21).
+- [x] Baby sheep not sheared, baby cow not milked (2026-12-21).
+- [ ] Baby mooshroom (no station).
 - [x] Named mooshroom sheared; mushrooms collected (2026-12-21).
 - [x] Sword in front of: player, armor stand, villager, tamed wolf, name-tagged zombie, baby zombie (2026-12-21).
 - [x] Looting from the dispenser's weapon: 30 cows each, 5.4 vs 2.8 drops per kill (2026-12-21, console run).
-- [x] Pickaxe in front of: dirt, chest with items, a DeadChest grave, ripe and unripe wheat (2026-12-21).
+- [x] Pickaxe in front of: dirt, chest with items, ripe and unripe wheat (2026-12-21).
+- [ ] Pickaxe in front of a DeadChest grave (no station).
 - [x] EchoVault drive not mined (2026-12-21).
 - [x] Mined blocks and harvested crops go into the barrel (2026-12-21).
+- [x] Mob kill drops go into the barrel (2026-12-21, console check).
 - [x] Hoe: dirt in front, dirt one down in front (farm layout), coarse and rooted dirt (2026-12-21).
-- [x] Durability on and off; Unbreaking III tool; Mending tool; tool reaching 0 durability (2026-12-21).
+- [x] Wear on: Unbreaking III tool, Mending tool, tool reaching 0 durability (2026-12-21).
+- [ ] Wear off (`durability.tools-wear-out: false`) and per-interaction overrides (needs a config change).
 - [x] Breeding cows, chickens and pigs: one press breeds a pair (2026-12-21).
 - [x] Carrots and wheat seeds: planting (2026-12-21).
