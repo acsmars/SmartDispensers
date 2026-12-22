@@ -133,3 +133,6 @@ Test world: `testworld/` (see its README). `[x]` = confirmed in game, with the d
 - [ ] Wear off (`durability.tools-wear-out: false`) and per-interaction overrides (needs a config change).
 - [x] Breeding cows, chickens and pigs: one press breeds a pair (2026-12-21).
 - [x] Carrots and wheat seeds: planting (2026-12-21).
+
+## Later
+- Guide book images (shelved 2026-12-21): renders of setups on the /sdguide pages via a resource-pack font (bitmap glyphs), either merged into the EchoVault pack or sent as a second pack. Images from screenshots of the test world, or generated from block textures.
