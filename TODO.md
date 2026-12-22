@@ -52,7 +52,7 @@ Sorted by severity. Within a group the order is the planned work order.
   - skip tamed and name-tagged mobs
   - credit the *nearest* player, or no one (configurable)
 - [x] **Attacks ignore the weapon.** Damage comes from a hard-coded table: no Sharpness, Smite, Bane of Arthropods, Impaling or Fire Aspect, and no copper weapons, spears or mace. Baby hostile mobs (baby zombies) are immune. Fix: damage from the item's attribute modifiers plus enchantments. Skip only baby *animals*.
-- [?] **Looting:** vanilla takes looting from the credited player's own held weapon, so it already works that way. Making the dispenser's weapon supply looting would mean rerolling loot tables. **Decide with Austin.**
+- [x] **Looting:** the dispenser's weapon now supplies Looting (`attack.looting-from-dispenser: true`, Austin's choice 2026-12-21). Vanilla reads Looting from the killer's main hand when it rolls drops, so the credited player holds a copy of the weapon during the hits and gets their own item back in the same tick. Needs a credited player.
 - [x] **Tools mine almost anything.** `isPreferredTool` is true for any item on blocks that need no tool.
   - Pickaxes, axes, shovels and shears break dirt, logs and chests (contents spill), DeadChest graves and EchoVault devices.
   - Unripe crops get broken.

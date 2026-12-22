@@ -126,6 +126,10 @@ attack:
   # and XP (like a mob farm). Mobs that fight back target that player. False: nobody is credited.
   credit-nearest-player: true
   credit-radius: 20
+  # Looting on the dispenser's weapon raises the drops of mobs it kills. Needs a credited player
+  # (above); the player's own held item doesn't count. False: Looting comes from the item the
+  # credited player is holding, as if they had made the kill.
+  looting-from-dispenser: true
 
 break:
   # Let tools break blocks that hold items (chests, barrels, furnaces, hoppers, shulker boxes, ...).

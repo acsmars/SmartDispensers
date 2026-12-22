@@ -148,6 +148,8 @@ wstation(9, [item("iron_sword", 1, ench({"fire_aspect": 2}))], "Fire Aspect", ["
 wstation(10, [item("mace")], "Mace", ["hit"], "zombie", "NoAI:1b")
 wstation(11, [item("copper_spear")], "Copper spear", ["hit"], "zombie", "NoAI:1b")
 station(X(12), z, [sw], "Stand in front", ["you are", "NOT hit"])
+wstation(13, [item("iron_sword", 1, ench({"looting": 3}))], "Looting III", ["more beef and", "leather; stay", "in survival"], "cow", "NoAI:1b")
+wstation(14, [sw], "No looting", ["compare with", "Looting III"], "cow", "NoAI:1b")
 
 # ---- Row E: tools and durability (z = 48) -----------------------------------------------------
 z = 48; row_label(z, "Tools, wear")

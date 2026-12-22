@@ -24,13 +24,14 @@ public final class Settings {
     private final boolean skipNameTagged;
     private final boolean creditNearestPlayer;
     private final double creditRadius;
+    private final boolean lootingFromDispenser;
     private final boolean breakContainers;
     private final Set<Material> neverBreak;
 
     private Settings(Map<Material, List<InteractionType>> interactions, Set<Material> nonPlaceable,
                      boolean toolsWearOut, boolean mendingNeverWears, Map<InteractionType, Boolean> wearOverrides,
                      Set<EntityType> neverAttack, boolean skipTamed, boolean skipNameTagged,
-                     boolean creditNearestPlayer, double creditRadius,
+                     boolean creditNearestPlayer, double creditRadius, boolean lootingFromDispenser,
                      boolean breakContainers, Set<Material> neverBreak) {
         this.interactions = interactions;
         this.nonPlaceable = nonPlaceable;
@@ -42,6 +43,7 @@ public final class Settings {
         this.skipNameTagged = skipNameTagged;
         this.creditNearestPlayer = creditNearestPlayer;
         this.creditRadius = creditRadius;
+        this.lootingFromDispenser = lootingFromDispenser;
         this.breakContainers = breakContainers;
         this.neverBreak = neverBreak;
     }
@@ -83,6 +85,11 @@ public final class Settings {
 
     public double creditRadius() {
         return creditRadius;
+    }
+
+    /** Whether kills use the dispenser weapon's Looting rather than the credited player's held item. */
+    public boolean lootingFromDispenser() {
+        return lootingFromDispenser;
     }
 
     public boolean breakContainers() {
@@ -153,6 +160,7 @@ public final class Settings {
                 config.getBoolean("attack.skip-name-tagged", true),
                 config.getBoolean("attack.credit-nearest-player", true),
                 Math.max(0, config.getDouble("attack.credit-radius", 20)),
+                config.getBoolean("attack.looting-from-dispenser", true),
                 config.getBoolean("break.allow-containers", false),
                 neverBreak);
     }

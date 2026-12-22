@@ -587,6 +587,36 @@ setblock 47 -59 36 stone_button[face=wall,facing=west]
 setblock 48 -58 36 glass
 setblock 48 -60 35 oak_sign[rotation=8]{front_text:{messages:["Stand in front","you are","NOT hit",""]}}
 setblock 48 -60 37 stone
+setblock 52 -60 36 barrel[facing=north]
+setblock 52 -59 36 dispenser[facing=south]{Items:[{Slot:0b,id:"minecraft:iron_sword",count:1,components:{"minecraft:enchantments":{"minecraft:looting":3}}}]}
+setblock 51 -59 36 stone_button[face=wall,facing=west]
+setblock 52 -58 36 glass
+setblock 52 -60 35 oak_sign[rotation=8]{front_text:{messages:["Looting III","more beef and","leather; stay","in survival"]}}
+setblock 52 -60 37 stone
+fill 51 -59 37 51 -59 38 glass
+fill 53 -59 37 53 -59 38 glass
+fill 51 -59 38 53 -59 38 glass
+fill 51 -58 37 51 -58 38 glass
+fill 53 -58 37 53 -58 38 glass
+fill 51 -58 38 53 -58 38 glass
+fill 52 -60 37 52 -60 37 stone
+fill 51 -57 37 53 -57 38 stone
+summon cow 52.5 -59 37.5 {PersistenceRequired:1b,NoAI:1b}
+setblock 56 -60 36 barrel[facing=north]
+setblock 56 -59 36 dispenser[facing=south]{Items:[{Slot:0b,id:"minecraft:iron_sword",count:1}]}
+setblock 55 -59 36 stone_button[face=wall,facing=west]
+setblock 56 -58 36 glass
+setblock 56 -60 35 oak_sign[rotation=8]{front_text:{messages:["No looting","compare with","Looting III",""]}}
+setblock 56 -60 37 stone
+fill 55 -59 37 55 -59 38 glass
+fill 57 -59 37 57 -59 38 glass
+fill 55 -59 38 57 -59 38 glass
+fill 55 -58 37 55 -58 38 glass
+fill 57 -58 37 57 -58 38 glass
+fill 55 -58 38 57 -58 38 glass
+fill 56 -60 37 56 -60 37 stone
+fill 55 -57 37 57 -57 38 stone
+summon cow 56.5 -59 37.5 {PersistenceRequired:1b,NoAI:1b}
 setblock -4 -60 47 oak_sign[rotation=8]{front_text:{messages:["== Tools, wear ==","","",""]}}
 setblock 0 -60 48 barrel[facing=north]
 setblock 0 -59 48 dispenser[facing=south]{Items:[{Slot:0b,id:"minecraft:iron_pickaxe",count:1}]}

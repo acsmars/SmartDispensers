@@ -15,6 +15,7 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.PlayerInventory;
 
 import java.util.Comparator;
 import java.util.List;
@@ -23,8 +24,10 @@ import java.util.List;
  * Hits mobs in front with the weapon. Damage comes from the item's own attack-damage attribute
  * (so copper, spears and the mace work) plus Sharpness, Smite, Bane of Arthropods and Impaling;
  * Fire Aspect sets the target on fire. Up to 16 mobs are hit per activation.
- * Looting comes from the credited player's own held weapon (vanilla behaviour), not from the
- * dispenser's weapon.
+ * With attack.looting-from-dispenser, Looting comes from the dispenser's weapon: vanilla reads
+ * Looting from the killer's main hand when it rolls the drops, so the credited player holds a copy
+ * of the weapon for the length of the hits and gets their own item back in the same tick.
+ * Otherwise Looting comes from whatever the credited player is holding.
  */
 public class AttackWithWeapon implements Interaction {
 
@@ -41,11 +44,18 @@ public class AttackWithWeapon implements Interaction {
 
         Player credit = ctx.settings.creditNearestPlayer() ? nearestPlayer(ctx) : null;
         int fireAspect = item.getEnchantmentLevel(Enchantment.FIRE_ASPECT);
-        for (LivingEntity victim : victims) {
-            double damage = base + enchantmentBonus(item, victim);
-            if (credit != null) victim.damage(damage, credit);
-            else victim.damage(damage);
-            if (fireAspect > 0) victim.setFireTicks(Math.max(victim.getFireTicks(), 80 * fireAspect));
+        PlayerInventory hands = credit != null && ctx.settings.lootingFromDispenser() ? credit.getInventory() : null;
+        ItemStack held = hands != null ? hands.getItemInMainHand().clone() : null;
+        if (hands != null) hands.setItemInMainHand(item.clone());
+        try {
+            for (LivingEntity victim : victims) {
+                double damage = base + enchantmentBonus(item, victim);
+                if (credit != null) victim.damage(damage, credit);
+                else victim.damage(damage);
+                if (fireAspect > 0) victim.setFireTicks(Math.max(victim.getFireTicks(), 80 * fireAspect));
+            }
+        } finally {
+            if (hands != null) hands.setItemInMainHand(held);
         }
 
         Weapon weapon = item.getData(DataComponentTypes.WEAPON);
