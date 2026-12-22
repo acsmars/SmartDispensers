@@ -100,6 +100,9 @@ durability:
   # Wear follows vanilla: per-block and per-attack amounts from the item, Unbreaking and the
   # unbreakable flag are respected. Mending can't repair tools in a dispenser (no XP involved).
   tools-wear-out: true
+  # Tools with Mending never wear out in dispensers. Mending repairs with XP, which a dispenser
+  # never collects, so this gives it a use there. Applies even when tools-wear-out is true.
+  mending-never-wears: true
   # Per-interaction exceptions to tools-wear-out, for example:
   #   breakwithtool: false
   overrides: {}

@@ -74,12 +74,14 @@ public final class DispenseContext {
     /**
      * Wears the tool in a slot like vanilla: each point of damage is skipped with chance
      * level/(level+1) for Unbreaking, unbreakable items never wear, and the tool breaks when its
-     * damage reaches its maximum. Does nothing if durability is off for this interaction.
+     * damage reaches its maximum. Does nothing if durability is off for this interaction, or for
+     * Mending tools when durability.mending-never-wears is on.
      */
     public void wear(int slot, int amount, InteractionType type) {
         if (amount <= 0 || !settings.wears(type)) return;
         ItemStack stack = inventory.getItem(slot);
         if (stack == null || stack.hasData(DataComponentTypes.UNBREAKABLE)) return;
+        if (settings.mendingNeverWears() && stack.getEnchantmentLevel(Enchantment.MENDING) > 0) return;
         Integer max = stack.getData(DataComponentTypes.MAX_DAMAGE);
         if (max == null || max <= 0) return;
 

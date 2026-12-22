@@ -94,6 +94,7 @@ Sorted by severity. Within a group the order is the planned work order.
 
 ## Behaviour changes to know about
 - **Tools wear out by default now** (`durability.tools-wear-out: true`). Set it to false, or override per interaction, for tools that never wear out.
+- **Mending tools never wear out** in dispensers (`durability.mending-never-wears: true`, Austin's choice 2026-12-21), since Mending can't repair there. Unbreaking still only slows wear.
 - Unlisted block items are only placed when they are the item the dispenser picked, not from any slot.
 - Listed items stay in the dispenser when nothing applies; shears, flint and steel and tridents fall back to vanilla instead.
 - Output always tries the container below the dispenser first, then below the target, then drops.

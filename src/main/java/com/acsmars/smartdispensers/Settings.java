@@ -17,6 +17,7 @@ public final class Settings {
     private final Map<Material, List<InteractionType>> interactions;
     private final Set<Material> nonPlaceable;
     private final boolean toolsWearOut;
+    private final boolean mendingNeverWears;
     private final Map<InteractionType, Boolean> wearOverrides;
     private final Set<EntityType> neverAttack;
     private final boolean skipTamed;
@@ -27,13 +28,14 @@ public final class Settings {
     private final Set<Material> neverBreak;
 
     private Settings(Map<Material, List<InteractionType>> interactions, Set<Material> nonPlaceable,
-                     boolean toolsWearOut, Map<InteractionType, Boolean> wearOverrides,
+                     boolean toolsWearOut, boolean mendingNeverWears, Map<InteractionType, Boolean> wearOverrides,
                      Set<EntityType> neverAttack, boolean skipTamed, boolean skipNameTagged,
                      boolean creditNearestPlayer, double creditRadius,
                      boolean breakContainers, Set<Material> neverBreak) {
         this.interactions = interactions;
         this.nonPlaceable = nonPlaceable;
         this.toolsWearOut = toolsWearOut;
+        this.mendingNeverWears = mendingNeverWears;
         this.wearOverrides = wearOverrides;
         this.neverAttack = neverAttack;
         this.skipTamed = skipTamed;
@@ -56,6 +58,11 @@ public final class Settings {
     /** Whether tools used by this interaction lose durability. */
     public boolean wears(InteractionType type) {
         return wearOverrides.getOrDefault(type, toolsWearOut);
+    }
+
+    /** Whether tools with Mending are exempt from wear (Mending can't repair inside a dispenser). */
+    public boolean mendingNeverWears() {
+        return mendingNeverWears;
     }
 
     public boolean neverAttacks(EntityType type) {
@@ -138,7 +145,9 @@ public final class Settings {
 
         Set<Material> neverBreak = materials(config.getStringList("break.never-break"), "break.never-break", log);
 
-        return new Settings(Collections.unmodifiableMap(frozen), nonPlaceable, toolsWearOut, overrides,
+        boolean mendingNeverWears = config.getBoolean("durability.mending-never-wears", true);
+
+        return new Settings(Collections.unmodifiableMap(frozen), nonPlaceable, toolsWearOut, mendingNeverWears, overrides,
                 Set.copyOf(neverAttack),
                 config.getBoolean("attack.skip-tamed", true),
                 config.getBoolean("attack.skip-name-tagged", true),
