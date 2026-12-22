@@ -110,19 +110,20 @@ Sorted by severity. Within a group the order is the planned work order.
 Test world: `testworld/` (see its README). `[x]` = confirmed in game, with the date.
 
 - [ ] One dispenser per interaction, facing each of the 6 directions (all stations face south).
-- [ ] Shulker box with contents, TNT, carved pumpkin at an armor stand, chest at a donkey.
+- [x] Shulker box with contents, TNT, carved pumpkin at an armor stand, chest at a donkey (2026-12-21).
 - [x] Plain cobblestone placed, named cobblestone shot out (2026-12-21).
-- [ ] Flowing lava, flowing water, partly filled cauldrons.
+- [x] Flowing lava, flowing water, partly filled cauldrons (2026-12-21).
 - [x] Full output barrel: nothing lost (2026-12-21).
-- [ ] Skeleton horse, pig, strider, camel with a saddle (strider and camel have no station yet).
-- [ ] Baby sheep and baby mooshroom.
+- [x] Skeleton horse and pig with a saddle (2026-12-21).
+- [ ] Strider and camel with a saddle (no station yet).
+- [x] Baby sheep and baby mooshroom (2026-12-21).
 - [x] Named mooshroom sheared; mushrooms collected (2026-12-21).
-- [ ] Sword in front of: player, armor stand, villager, tamed wolf, name-tagged zombie, baby zombie.
+- [x] Sword in front of: player, armor stand, villager, tamed wolf, name-tagged zombie, baby zombie (2026-12-21).
 - [x] Looting from the dispenser's weapon: 30 cows each, 5.4 vs 2.8 drops per kill (2026-12-21, console run).
-- [ ] Pickaxe in front of: dirt, chest with items, a DeadChest grave, ripe and unripe wheat.
+- [x] Pickaxe in front of: dirt, chest with items, a DeadChest grave, ripe and unripe wheat (2026-12-21).
 - [x] EchoVault drive not mined (2026-12-21).
-- [ ] Mined blocks and harvested crops go into the barrel.
-- [ ] Hoe: dirt in front, dirt one down in front (farm layout), coarse and rooted dirt.
-- [ ] Durability on and off; Unbreaking III tool; Mending tool; tool reaching 0 durability.
+- [x] Mined blocks and harvested crops go into the barrel (2026-12-21).
+- [x] Hoe: dirt in front, dirt one down in front (farm layout), coarse and rooted dirt (2026-12-21).
+- [x] Durability on and off; Unbreaking III tool; Mending tool; tool reaching 0 durability (2026-12-21).
 - [x] Breeding cows, chickens and pigs: one press breeds a pair (2026-12-21).
-- [ ] Carrots and wheat seeds: planting.
+- [x] Carrots and wheat seeds: planting (2026-12-21).
