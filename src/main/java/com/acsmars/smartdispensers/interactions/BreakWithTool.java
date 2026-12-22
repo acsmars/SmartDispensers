@@ -1,6 +1,7 @@
 package com.acsmars.smartdispensers.interactions;
 
 import com.acsmars.smartdispensers.DispenseContext;
+import com.acsmars.smartdispensers.DropCapture;
 import com.acsmars.smartdispensers.Protection;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.Tool;
@@ -43,7 +44,8 @@ public class BreakWithTool implements Interaction {
         if (Protection.isProtected(ctx.settings, target)) return false;
         if (target.getDrops(item).isEmpty()) return false;
 
-        target.breakNaturally(item, true, false);
+        // Drops go to the output container (below the dispenser, then below the block), else in front.
+        ctx.deliver(DropCapture.capture(() -> target.breakNaturally(item, true, false)));
         if (!instant) ctx.wear(slot, tool.damagePerBlock(), type);
         return true;
     }

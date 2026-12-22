@@ -99,6 +99,8 @@ Sorted by severity. Within a group the order is the planned work order.
 - Listed items stay in the dispenser when nothing applies; shears, flint and steel and tridents fall back to vanilla instead.
 - Output always tries the container below the dispenser first, then below the target, then drops.
 - Breaking needs the right tool (or an instant-break block). Crops are only harvested when ripe; stems never.
+- Mined blocks and harvested crops now go into the output container like other outputs (the old plugin always dropped them). Found in testing 2026-12-21.
+- Hoes till from the side: the block in front, or the block one down in front (farm layout). As in vanilla, farmland and coarse dirt need air directly above, so facing straight down onto dirt does nothing (farmland under the dispenser would revert). Rooted dirt still works with a block above.
 - Swords and axes no longer hit players, armor stands, villagers, golems, pets or name-tagged mobs, and credit the nearest player.
 - Milking also works on mooshrooms and goats; saddles also go on pigs, striders, donkeys, mules and camels.
 - The dispenser's milking cooldown is stored on the mob, so it survives restarts.

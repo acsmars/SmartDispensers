@@ -14,8 +14,10 @@ import java.util.List;
 /**
  * Tills the block in front, or the block below the empty space in front, like a hoe: grass, dirt
  * and paths become farmland, coarse dirt becomes dirt, and rooted dirt becomes dirt and drops
- * hanging roots. As in vanilla, the space above must be empty (the dispenser itself counts as
- * empty, so a dispenser facing down onto dirt works).
+ * hanging roots. Works from the side, on the block in front or (farm layout, dispenser at crop
+ * height) the block one down in front. As in vanilla, everything except rooted dirt needs air
+ * directly above, so facing straight down onto dirt does nothing: farmland under the dispenser
+ * would turn straight back into dirt.
  */
 public class TillSoil implements Interaction {
 
@@ -25,9 +27,6 @@ public class TillSoil implements Interaction {
 
         for (Block block : List.of(ctx.target, ctx.target.getRelative(BlockFace.DOWN))) {
             if (block.equals(ctx.dispenser)) continue;
-            Block above = block.getRelative(BlockFace.UP);
-            if (!above.isEmpty() && !above.equals(ctx.dispenser)) continue;
-
             Material result = switch (block.getType()) {
                 case GRASS_BLOCK, DIRT, DIRT_PATH -> Material.FARMLAND;
                 case COARSE_DIRT, ROOTED_DIRT -> Material.DIRT;
@@ -36,6 +35,7 @@ public class TillSoil implements Interaction {
             if (result == null) continue;
 
             boolean rooted = block.getType() == Material.ROOTED_DIRT;
+            if (!rooted && !block.getRelative(BlockFace.UP).getType().isAir()) continue;
             block.setType(result);
             if (rooted) ctx.deliver(new ItemStack(Material.HANGING_ROOTS));
             ctx.world().playSound(block.getLocation().add(0.5, 1, 0.5), Sound.ITEM_HOE_TILL, SoundCategory.BLOCKS, 1f, 1f);

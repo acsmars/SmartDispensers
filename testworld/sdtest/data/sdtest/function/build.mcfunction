@@ -592,7 +592,7 @@ setblock 0 -60 48 barrel[facing=north]
 setblock 0 -59 48 dispenser[facing=south]{Items:[{Slot:0b,id:"minecraft:iron_pickaxe",count:1}]}
 setblock -1 -59 48 stone_button[face=wall,facing=west]
 setblock 0 -58 48 glass
-setblock 0 -60 47 oak_sign[rotation=8]{front_text:{messages:["Stone","mined","",""]}}
+setblock 0 -60 47 oak_sign[rotation=8]{front_text:{messages:["Stone","mined, into","barrel",""]}}
 setblock 0 -60 49 stone
 setblock 0 -59 49 stone
 setblock 4 -60 48 barrel[facing=north]
@@ -613,14 +613,14 @@ setblock 12 -60 48 barrel[facing=north]
 setblock 12 -59 48 dispenser[facing=south]{Items:[{Slot:0b,id:"minecraft:iron_axe",count:1}]}
 setblock 11 -59 48 stone_button[face=wall,facing=west]
 setblock 12 -58 48 glass
-setblock 12 -60 47 oak_sign[rotation=8]{front_text:{messages:["Log + axe","mined","",""]}}
+setblock 12 -60 47 oak_sign[rotation=8]{front_text:{messages:["Log + axe","log into","barrel",""]}}
 setblock 12 -60 49 stone
 setblock 12 -59 49 oak_log
 setblock 16 -60 48 barrel[facing=north]
 setblock 16 -59 48 dispenser[facing=south]{Items:[{Slot:0b,id:"minecraft:iron_shovel",count:1}]}
 setblock 15 -59 48 stone_button[face=wall,facing=west]
 setblock 16 -58 48 glass
-setblock 16 -60 47 oak_sign[rotation=8]{front_text:{messages:["Dirt + shovel","mined","",""]}}
+setblock 16 -60 47 oak_sign[rotation=8]{front_text:{messages:["Dirt + shovel","dirt into","barrel",""]}}
 setblock 16 -60 49 stone
 setblock 16 -59 49 dirt
 setblock 20 -60 48 barrel[facing=north]
@@ -655,7 +655,7 @@ setblock 36 -60 48 barrel[facing=north]
 setblock 36 -59 48 dispenser[facing=south]{Items:[{Slot:0b,id:"minecraft:iron_hoe",count:1}]}
 setblock 35 -59 48 stone_button[face=wall,facing=west]
 setblock 36 -58 48 glass
-setblock 36 -60 47 oak_sign[rotation=8]{front_text:{messages:["Dirt + hoe","farmland","",""]}}
+setblock 36 -60 47 oak_sign[rotation=8]{front_text:{messages:["Dirt in front","farmland","",""]}}
 setblock 36 -60 49 stone
 setblock 36 -59 49 dirt
 setblock 40 -60 48 barrel[facing=north]
@@ -672,10 +672,12 @@ setblock 44 -58 48 glass
 setblock 44 -60 47 oak_sign[rotation=8]{front_text:{messages:["Rooted dirt","dirt; hanging","roots in barrel",""]}}
 setblock 44 -60 49 stone
 setblock 44 -59 49 rooted_dirt
-setblock 48 -60 48 dirt
-setblock 48 -59 48 dispenser[facing=down]{Items:[{Slot:0b,id:"minecraft:iron_hoe",count:1}]}
-setblock 48 -58 48 stone_button[face=floor,facing=north]
-setblock 48 -60 47 oak_sign[rotation=8]{front_text:{messages:["Hoe facing down","dirt below","-> farmland",""]}}
+setblock 48 -60 48 barrel[facing=north]
+setblock 48 -59 48 dispenser[facing=south]{Items:[{Slot:0b,id:"minecraft:iron_hoe",count:1}]}
+setblock 47 -59 48 stone_button[face=wall,facing=west]
+setblock 48 -58 48 glass
+setblock 48 -60 47 oak_sign[rotation=8]{front_text:{messages:["Dirt below front","farmland one","block down","(farm layout)"]}}
+setblock 48 -60 49 dirt
 setblock 52 -60 48 barrel[facing=north]
 setblock 52 -59 48 dispenser[facing=south]{Items:[{Slot:0b,id:"minecraft:iron_pickaxe",count:1}]}
 setblock 51 -59 48 stone_button[face=wall,facing=west]
@@ -730,7 +732,7 @@ setblock 24 -60 60 barrel[facing=north]
 setblock 24 -59 60 dispenser[facing=south]{Items:[{Slot:0b,id:"minecraft:iron_pickaxe",count:1}]}
 setblock 23 -59 60 stone_button[face=wall,facing=west]
 setblock 24 -58 60 glass
-setblock 24 -60 59 oak_sign[rotation=8]{front_text:{messages:["Ripe wheat","harvested","",""]}}
+setblock 24 -60 59 oak_sign[rotation=8]{front_text:{messages:["Ripe wheat","wheat, seeds","into barrel",""]}}
 setblock 24 -60 61 farmland[moisture=7]
 setblock 24 -59 61 wheat[age=7]
 setblock 28 -60 60 barrel[facing=north]
