@@ -29,7 +29,7 @@ def station(x, z, items, title, expect, target=None, floor="stone", chest=True, 
         ci = ""
         if chest_items:
             ci = "{Items:[" + ",".join("{Slot:%db,%s}" % (i, it) for i, it in enumerate(chest_items)) + "]}"
-        c(f"setblock {x} {F} {z} chest[facing=north]{ci}")
+        c(f"setblock {x} {F} {z} barrel[facing=north]{ci}")  # barrels open under solid blocks
     else:
         c(f"setblock {x} {F} {z} stone")
     c(f"setblock {x} {F+1} {z} dispenser[facing=south]{{Items:[{inv}]}}")
@@ -91,18 +91,18 @@ def cup(x, z, depth=1):
         c(f"fill {x+1} {y} {z+1} {x+1} {y} {z+depth} glass")
         c(f"setblock {x} {y} {z+depth+1} glass")
     c(f"fill {x} {F} {z+1} {x} {F} {z+depth} stone")
-station(X(0), z, [item("bucket", 4)], "Water source", ["water bucket", "into chest"]); cup(X(0), z)
+station(X(0), z, [item("bucket", 4)], "Water source", ["water bucket", "into barrel"]); cup(X(0), z)
 c(f"setblock {X(0)} {F+1} {z+1} water")
 station(X(1), z, [item("bucket", 4)], "Flowing water", ["nothing,", "bucket stays"]); cup(X(1), z, 2)
 c(f"setblock {X(1)} {F+1} {z+2} water")
-station(X(2), z, [item("bucket", 4)], "Lava source", ["lava bucket", "into chest"]); cup(X(2), z)
+station(X(2), z, [item("bucket", 4)], "Lava source", ["lava bucket", "into barrel"]); cup(X(2), z)
 c(f"setblock {X(2)} {F+1} {z+1} lava")
 station(X(3), z, [item("bucket", 4)], "Flowing lava", ["nothing", "(dupe fixed)"]); cup(X(3), z, 2)
 c(f"setblock {X(3)} {F+1} {z+2} lava")
 station(X(4), z, [item("bucket", 4)], "Cauldron 1/3", ["nothing"], target="water_cauldron[level=1]")
-station(X(5), z, [item("bucket", 4)], "Cauldron full", ["water bucket", "into chest"], target="water_cauldron[level=3]")
+station(X(5), z, [item("bucket", 4)], "Cauldron full", ["water bucket", "into barrel"], target="water_cauldron[level=3]")
 station(X(6), z, [item("bucket", 4)], "Powder snow", ["powder snow", "bucket"], target="powder_snow_cauldron[level=3]")
-station(X(7), z, [item("bucket", 4)], "Full chest", ["bucket drops", "in front,", "none lost"],
+station(X(7), z, [item("bucket", 4)], "Full barrel", ["bucket drops", "in front,", "none lost"],
         chest_items=[item("dirt", 64)] * 27); cup(X(7), z)
 c(f"setblock {X(7)} {F+1} {z+1} water")
 station(X(8), z, [item("bucket", 4)], "Cow", ["milk into", "chest"]); pen(X(8), z); mob(X(8), z, "cow")
@@ -113,7 +113,7 @@ station(X(10), z, [item("bucket", 4)], "Goat", ["milk into", "chest"]); pen(X(10
 z = 24; row_label(z, "Animals")
 station(X(0), z, [item("shears")], "Sheep", ["wool into", "chest"]); pen(X(0), z); mob(X(0), z, "sheep")
 station(X(1), z, [item("shears")], "Baby sheep", ["nothing"]); pen(X(1), z); mob(X(1), z, "sheep", "Age:-24000")
-station(X(2), z, [item("shears")], "Mooshroom Moo", ["mushrooms in", "chest, cow", "keeps name"]); pen(X(2), z)
+station(X(2), z, [item("shears")], "Mooshroom Moo", ["mushrooms in", "barrel, cow", "keeps name"]); pen(X(2), z)
 mob(X(2), z, "mooshroom", 'CustomName:"Moo"')
 station(X(3), z, [item("shears")], "Beehive", ["honeycomb", "(vanilla)"], target="beehive[facing=north,honey_level=5]")
 station(X(4), z, [item("shears")], "Leaves", ["leaves mined"], target="oak_leaves[persistent=true]")
@@ -166,7 +166,7 @@ station(X(8), z, [item("iron_pickaxe", 1, '"minecraft:damage":249,' + ench({"unb
         ["breaks after", "~4 uses", "(re-place stone)"], target="stone")
 station(X(9), z, [item("iron_hoe")], "Dirt + hoe", ["farmland"], target="dirt")
 station(X(10), z, [item("iron_hoe")], "Coarse dirt", ["becomes dirt"], target="coarse_dirt")
-station(X(11), z, [item("iron_hoe")], "Rooted dirt", ["dirt; hanging", "roots in chest"], target="rooted_dirt")
+station(X(11), z, [item("iron_hoe")], "Rooted dirt", ["dirt; hanging", "roots in barrel"], target="rooted_dirt")
 # Hoe facing down onto dirt.
 x = X(12)
 c(f"setblock {x} {F} {z} dirt")

@@ -14,14 +14,14 @@ the checklist in `TODO.md` can be tried by pressing a button.
 
 ## Layout
 
-Each station is a dispenser facing south with a button on its west side and glass on top, a chest under it (where
+Each station is a dispenser facing south with a button on its west side and glass on top, a barrel under it (where
 outputs go), and a sign saying what should happen. Rows run east from x = 0, spawn is just
 north of the first row:
 
 | Row | z | Tests |
 |---|---|---|
 | Placing | 0 | shulker box contents, plain and named blocks, saplings, beds, doors, pumpkin on a stand, chest on a donkey |
-| Fluids, milk | 12 | source vs flowing water and lava, cauldrons, a full output chest, cows and goats |
+| Fluids, milk | 12 | source vs flowing water and lava, cauldrons, a full output barrel, cows and goats |
 | Animals | 24 | shearing, beehive, leaves, saddles (incl. skeleton horse), breeding, flint and steel |
 | Weapons | 36 | which mobs are and aren't hit, enchantments, mace, spear, a player in front |
 | Tools, wear | 48 | mining with right and wrong tools, protected chests, durability, Mending, Unbreaking, hoes |
