@@ -28,7 +28,8 @@ import java.util.List;
  * killed go to the output container (XP still drops as orbs).
  * With attack.looting-from-dispenser, Looting comes from the dispenser's weapon: vanilla reads
  * Looting from the killer's main hand when it rolls the drops, so the credited player holds a copy
- * of the weapon for the length of the hits and gets their own item back in the same tick.
+ * of the weapon for the length of the hits and gets their own item back in the same tick. The swap
+ * is server-side only ({@link SilentHand}), so their client never sees it.
  * Otherwise Looting comes from whatever the credited player is holding.
  */
 public class AttackWithWeapon implements Interaction {
@@ -48,7 +49,7 @@ public class AttackWithWeapon implements Interaction {
         int fireAspect = item.getEnchantmentLevel(Enchantment.FIRE_ASPECT);
         PlayerInventory hands = credit != null && ctx.settings.lootingFromDispenser() ? credit.getInventory() : null;
         ItemStack held = hands != null ? hands.getItemInMainHand().clone() : null;
-        if (hands != null) hands.setItemInMainHand(item.clone());
+        if (hands != null) SilentHand.set(credit, item.clone());
         // Drops of mobs killed by these hits go to the output container, like every other output.
         List<ItemStack> drops;
         try {
@@ -61,7 +62,7 @@ public class AttackWithWeapon implements Interaction {
                 }
             });
         } finally {
-            if (hands != null) hands.setItemInMainHand(held);
+            if (hands != null) SilentHand.set(credit, held);
         }
         ctx.deliver(drops);
 
