@@ -2,6 +2,7 @@ name: SmartDispensers
 version: ${project.version}
 main: com.acsmars.smartdispensers.SmartDispensers
 api-version: '26.3'
+softdepend: [EchoVault]
 author: acsmars
 description: Dispensers that use the tools and items inside them.
 commands:

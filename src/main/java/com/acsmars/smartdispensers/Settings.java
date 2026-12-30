@@ -27,12 +27,20 @@ public final class Settings {
     private final boolean lootingFromDispenser;
     private final boolean breakContainers;
     private final Set<Material> neverBreak;
+    private final Auto auto;
+    private final boolean linkEnabled;
+    private final boolean linkRefill;
+
+    /** Automatic Dispenser settings. */
+    private record Auto(boolean recipe, int minTicks, int maxTicks, int maxRuns, long budgetMicros) {
+    }
 
     private Settings(Map<Material, List<InteractionType>> interactions, Set<Material> nonPlaceable,
                      boolean toolsWearOut, boolean mendingNeverWears, Map<InteractionType, Boolean> wearOverrides,
                      Set<EntityType> neverAttack, boolean skipTamed, boolean skipNameTagged,
                      boolean creditNearestPlayer, double creditRadius, boolean lootingFromDispenser,
-                     boolean breakContainers, Set<Material> neverBreak) {
+                     boolean breakContainers, Set<Material> neverBreak, Auto auto, boolean linkEnabled,
+                     boolean linkRefill) {
         this.interactions = interactions;
         this.nonPlaceable = nonPlaceable;
         this.toolsWearOut = toolsWearOut;
@@ -46,6 +54,42 @@ public final class Settings {
         this.lootingFromDispenser = lootingFromDispenser;
         this.breakContainers = breakContainers;
         this.neverBreak = neverBreak;
+        this.auto = auto;
+        this.linkEnabled = linkEnabled;
+        this.linkRefill = linkRefill;
+    }
+
+    /** Whether the Automatic Dispenser recipe (dispenser + clock) is registered. */
+    public boolean autoRecipe() {
+        return auto.recipe();
+    }
+
+    /** Ticks between runs of an Automatic Dispenser that just did something. */
+    public int autoMinTicks() {
+        return auto.minTicks();
+    }
+
+    /** Ticks between runs of an idle Automatic Dispenser (the interval doubles up to this). */
+    public int autoMaxTicks() {
+        return auto.maxTicks();
+    }
+
+    public int autoMaxRuns() {
+        return auto.maxRuns();
+    }
+
+    public long autoBudgetMicros() {
+        return auto.budgetMicros();
+    }
+
+    /** Whether dispensers can be linked to EchoVault networks (needs EchoVault). */
+    public boolean linkEnabled() {
+        return linkEnabled;
+    }
+
+    /** Whether linked dispensers refill their consumables from the network. */
+    public boolean linkRefill() {
+        return linkRefill;
     }
 
     /** The interactions configured for an item, in order; empty if none. Never modify the result. */
@@ -167,7 +211,18 @@ public final class Settings {
                 Math.max(0, config.getDouble("attack.credit-radius", 20)),
                 config.getBoolean("attack.looting-from-dispenser", true),
                 config.getBoolean("break.allow-containers", false),
-                neverBreak);
+                neverBreak,
+                autoSettings(config),
+                config.getBoolean("echovault.link", true),
+                config.getBoolean("echovault.refill", true));
+    }
+
+    private static Auto autoSettings(FileConfiguration config) {
+        int min = Math.max(1, config.getInt("automatic.min-interval-ticks", 20));
+        int max = Math.max(min, config.getInt("automatic.max-interval-ticks", 200));
+        return new Auto(config.getBoolean("automatic.recipe", true), min, max,
+                Math.max(1, config.getInt("automatic.max-runs-per-tick", 64)),
+                Math.max(0, config.getLong("automatic.budget-micros", 300)));
     }
 
     private static List<?> asList(Object value) {
