@@ -270,6 +270,9 @@ public final class AutoDispensers implements Listener {
         ItemStack[] slots = inv.getStorageContents(); // 0-8 hotbar, 9-35 main
         for (int i = 0; i < slots.length; i++) {
             if (AutomaticItem.is(slots[i])) {
+                // Paper selects the *target* slot when the source is in the hotbar (vanilla sets both
+                // to the same slot), so a hotbar find must move the target too.
+                if (i < 9) e.setTargetSlot(i);
                 e.setSourceSlot(i);
                 return;
             }
