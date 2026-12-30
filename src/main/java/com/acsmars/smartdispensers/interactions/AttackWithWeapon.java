@@ -9,6 +9,7 @@ import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Tag;
 import org.bukkit.attribute.Attribute;
+import org.bukkit.block.Block;
 import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
@@ -17,6 +18,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
+import org.bukkit.util.BoundingBox;
 
 import java.util.Comparator;
 import java.util.List;
@@ -41,8 +43,19 @@ public class AttackWithWeapon implements Interaction {
         double base = baseDamage(item);
         if (base <= 1.0) return false;
 
-        List<LivingEntity> victims = ctx.entitiesInFront(0, e -> Targets.mayHarm(ctx.settings, e)).stream()
-                .map(e -> (LivingEntity) e).limit(MAX_VICTIMS).toList();
+        // Sweeping Edge on a sword: a horizontal 3x3 (see SweepArea). The mob nearest the dispenser
+        // takes the full hit, the rest vanilla sweep damage.
+        int sweep = Tag.ITEMS_SWORDS.isTagged(item.getType()) ? item.getEnchantmentLevel(Enchantment.SWEEPING_EDGE) : 0;
+        List<Entity> found;
+        if (sweep > 0) {
+            Block d = ctx.dispenser;
+            int[] a = SweepArea.of(d.getX(), d.getY(), d.getZ(), ctx.facing.getModX(), ctx.facing.getModY(), ctx.facing.getModZ());
+            found = ctx.entitiesIn(new BoundingBox(a[0], a[1], a[2], a[3] + 1, a[4] + 1, a[5] + 1),
+                    e -> Targets.mayHarm(ctx.settings, e));
+        } else {
+            found = ctx.entitiesInFront(0, e -> Targets.mayHarm(ctx.settings, e));
+        }
+        List<LivingEntity> victims = found.stream().map(e -> (LivingEntity) e).limit(MAX_VICTIMS).toList();
         if (victims.isEmpty()) return false;
 
         Player credit = ctx.settings.creditNearestPlayer() ? nearestPlayer(ctx) : null;
@@ -54,8 +67,10 @@ public class AttackWithWeapon implements Interaction {
         List<ItemStack> drops;
         try {
             drops = DropCapture.capture(() -> {
-                for (LivingEntity victim : victims) {
-                    double damage = base + enchantmentBonus(item, victim);
+                for (int i = 0; i < victims.size(); i++) {
+                    LivingEntity victim = victims.get(i);
+                    double hit = i == 0 || sweep == 0 ? base : SweepArea.sweepDamage(base, sweep);
+                    double damage = hit + enchantmentBonus(item, victim);
                     if (credit != null) victim.damage(damage, credit);
                     else victim.damage(damage);
                     if (fireAspect > 0) victim.setFireTicks(Math.max(victim.getFireTicks(), 80 * fireAspect));

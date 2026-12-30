@@ -45,6 +45,8 @@ Pickaxes, axes, shovels and shears mine the block in front when they're the righ
 
 Swords, axes, spears and the mace hit mobs in front, using their own damage and enchantments.
 
+<b>Sweeping Edge</b> swords hit a flat 3×3 in front.
+
 <b>Never hit:</b> players, villagers, traders, golems, allays, armor stands, pets, named or baby mobs.
 ---
 <b>Weapons: kills</b>

@@ -69,6 +69,11 @@ public final class DispenseContext {
     public List<Entity> entitiesInFront(double grow, Predicate<Entity> filter) {
         BoundingBox box = BoundingBox.of(target);
         if (grow > 0) box.expand(grow);
+        return entitiesIn(box, filter);
+    }
+
+    /** Entities whose hitbox overlaps {@code box}, nearest the block in front first. */
+    public List<Entity> entitiesIn(BoundingBox box, Predicate<Entity> filter) {
         List<Entity> found = new ArrayList<>(world().getNearbyEntities(box, filter));
         Location center = targetCenter();
         found.sort(Comparator.comparingDouble(e -> e.getLocation().distanceSquared(center)));
