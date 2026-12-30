@@ -19,12 +19,13 @@ public final class AutoBlocks {
         return block.getType() == Material.DISPENSER && block.getState(false) instanceof Dispenser d && isAutomatic(d);
     }
 
-    /** Marks a freshly placed dispenser and names it, so its window says what it is. */
+    /**
+     * Marks a dispenser as automatic and names it (unless a player already named it), so its window
+     * says what it is. Its contents are untouched.
+     */
     public static void mark(Dispenser state) {
         state.getPersistentDataContainer().set(Keys.AUTOMATIC, PersistentDataType.BYTE, (byte) 1);
-        if (state.customName() == null) {
-            state.customName(AutomaticItem.NAME);
-            state.update(true, false);
-        }
+        if (state.customName() == null) state.customName(AutomaticItem.NAME);
+        state.update(true, false);
     }
 }

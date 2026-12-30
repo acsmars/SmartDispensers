@@ -145,6 +145,8 @@ break:
 # min-interval-ticks; each idle run doubles the wait, up to max-interval-ticks. A crop ripening in
 # front of one, or items arriving in it, wakes it at once.
 automatic:
+  # Lets players make Automatic Dispensers: craft a dispenser with a clock, or right-click a placed
+  # dispenser with a clock (keeps its items).
   recipe: true
   min-interval-ticks: 20
   max-interval-ticks: 600
