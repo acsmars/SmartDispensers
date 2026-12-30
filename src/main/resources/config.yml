@@ -138,3 +138,24 @@ break:
   # Blocks that tools in dispensers never break, for example:
   #   - spawner
   never-break: []
+
+# Automatic Dispensers: crafted from a dispenser and a clock. They run on their own, with no redstone
+# clock, doing the same smart actions a pulse would (never shooting items out or placing blocks).
+# A redstone signal pauses one. Each adapts its own pace: after doing something it runs again in
+# min-interval-ticks; each idle run doubles the wait, up to max-interval-ticks. A crop ripening in
+# front of one, or items arriving in it, wakes it at once.
+automatic:
+  recipe: true
+  min-interval-ticks: 20
+  max-interval-ticks: 600
+  # Per-tick caps across all Automatic Dispensers; the rest wait for the next tick (oldest first).
+  max-runs-per-tick: 64
+  budget-micros: 300
+
+# EchoVault (optional). Right-click a dispenser with a bound Linker to link it to a network (sneak +
+# right-click unlinks); EchoVault's trust and range rules apply. Linked dispensers send their output
+# to the network first (then the container below, as usual). With refill, plain stackable items they
+# use up (seeds, crops, food, buckets) are topped up from the network.
+echovault:
+  link: true
+  refill: true

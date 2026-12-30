@@ -8,8 +8,7 @@ Dispensers that use the tools and items inside them: they mine, fight, shear, mi
 
 <dark_gray>Turn the page for the contents.</dark_gray>
 ---
-<b>Contents</b>
-<dark_gray>(click a topic)</dark_gray>
+<b>Contents</b> <dark_gray>(click)</dark_gray>
 
 <click:change_page:3><dark_blue>How it works</dark_blue></click>
 <click:change_page:4><dark_blue>Placing blocks</dark_blue></click>
@@ -21,6 +20,8 @@ Dispensers that use the tools and items inside them: they mine, fight, shear, mi
 <click:change_page:11><dark_blue>Farming</dark_blue></click>
 <click:change_page:12><dark_blue>Fire & lightning</dark_blue></click>
 <click:change_page:13><dark_blue>Tool wear</dark_blue></click>
+<click:change_page:14><dark_blue>Automatic</dark_blue></click>
+<click:change_page:16><dark_blue>EchoVault</dark_blue></click>
 ---
 <b>How it works</b>
 
@@ -43,6 +44,8 @@ Pickaxes, axes, shovels and shears mine the block in front when they're the righ
 <b>Weapons</b>
 
 Swords, axes, spears and the mace hit mobs in front, using their own damage and enchantments.
+
+<b>Sweeping Edge</b> swords hit a flat 3×3 in front.
 
 <b>Never hit:</b> players, villagers, traders, golems, allays, armor stands, pets, named or baby mobs.
 ---
@@ -89,3 +92,21 @@ A <b>Channeling</b> trident charges a creeper in front with lightning.
 <wear>
 
 When there's nothing to do, tools, buckets, food and seeds stay in the dispenser.
+---
+<b>Automatic</b>
+
+Craft a dispenser with a clock to get an <b>Automatic Dispenser</b>. It works on its own: no redstone clock needed.
+
+A redstone signal pauses it, so a lever switches a farm off.
+---
+<b>Automatic: pace</b>
+
+While busy it acts about once a second; when idle it checks less and less often. A crop ripening in front wakes it at once.
+
+It never shoots items out or places blocks.
+---
+<b>EchoVault</b>
+
+Right-click a dispenser with a bound <b>Linker</b> to link it to a network (sneak to unlink).
+
+Its output goes into the network, and its seeds, food and buckets are refilled from it.

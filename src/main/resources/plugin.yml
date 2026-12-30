@@ -2,6 +2,7 @@ name: SmartDispensers
 version: ${project.version}
 main: com.acsmars.smartdispensers.SmartDispensers
 api-version: '26.3'
+softdepend: [EchoVault]
 author: acsmars
 description: Dispensers that use the tools and items inside them.
 commands:
@@ -10,7 +11,14 @@ commands:
     usage: /<command> [give]
     aliases: [dispenserguide]
     permission: smartdispensers.guide
+  sdstatus:
+    description: Automatic Dispenser statistics (count, runs, main-thread time).
+    usage: /<command>
+    permission: smartdispensers.admin
 permissions:
+  smartdispensers.admin:
+    description: Admin commands (/sdstatus).
+    default: op
   smartdispensers.guide:
     description: Read the Smart Dispensers guide.
     default: true

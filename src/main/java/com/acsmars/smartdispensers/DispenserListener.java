@@ -1,11 +1,8 @@
 package com.acsmars.smartdispensers;
 
 import com.acsmars.smartdispensers.interactions.InteractionType;
+import com.acsmars.smartdispensers.link.Links;
 import io.papermc.paper.event.block.BlockPreDispenseEvent;
-import org.bukkit.Material;
-import org.bukkit.block.Block;
-import org.bukkit.block.Dispenser;
-import org.bukkit.block.data.Directional;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -30,24 +27,14 @@ public final class DispenserListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onPreDispense(BlockPreDispenseEvent event) {
-        Block block = event.getBlock();
-        if (block.getType() != Material.DISPENSER) return;
-        if (!(block.getState(false) instanceof Dispenser dispenser)) return;
-        if (!(block.getBlockData() instanceof Directional directional)) return;
-
-        Inventory inventory = dispenser.getInventory();
-        DispenseContext ctx = new DispenseContext(settings, block, inventory, directional.getFacing());
+        DispenseContext ctx = DispenseContext.of(settings, event.getBlock());
+        if (ctx == null) return;
+        Inventory inventory = ctx.inventory;
 
         // 1. Any configured item anywhere in the dispenser, slot by slot, interactions in config order.
-        for (int slot = 0; slot < inventory.getSize(); slot++) {
-            ItemStack item = inventory.getItem(slot);
-            if (item == null || item.isEmpty()) continue;
-            for (InteractionType type : settings.interactionsFor(item.getType())) {
-                if (type.interaction().apply(ctx, slot, item, type)) {
-                    event.setCancelled(true);
-                    return;
-                }
-            }
+        if (run(ctx)) {
+            event.setCancelled(true);
+            return;
         }
 
         // 2. Nothing applied: decide what happens to the item vanilla picked.
@@ -69,5 +56,26 @@ public final class DispenserListener implements Listener {
         if (types.stream().allMatch(InteractionType::keepsItem)) {
             event.setCancelled(true);
         }
+    }
+
+    /**
+     * The smart part of a dispense, shared by redstone pulses and Automatic Dispensers: the first
+     * configured interaction that works, slot by slot. A linked dispenser refills from its network
+     * first (anything that ran out) and after acting (stacks that got low). True if something was done.
+     */
+    public static boolean run(DispenseContext ctx) {
+        if (ctx.network != null) Links.refillWanted(ctx);
+        Inventory inventory = ctx.inventory;
+        for (int slot = 0; slot < inventory.getSize(); slot++) {
+            ItemStack item = inventory.getItem(slot);
+            if (item == null || item.isEmpty()) continue;
+            for (InteractionType type : ctx.settings.interactionsFor(item.getType())) {
+                if (type.interaction().apply(ctx, slot, item, type)) {
+                    if (ctx.network != null) Links.topUp(ctx);
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 }
