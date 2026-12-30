@@ -45,6 +45,11 @@ public class SmartDispensers extends JavaPlugin {
             }
         }
 
+        getCommand("sdstatus").setExecutor((sender, command, label, args) -> {
+            autos.status().forEach(sender::sendMessage);
+            return true;
+        });
+
         try (var guideText = getResource("guide.txt")) {
             GuideBook guide = GuideBook.load(guideText, settings);
             getCommand("sdguide").setExecutor(guide);

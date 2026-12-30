@@ -83,9 +83,29 @@ public final class AutoDispensers implements Listener {
         return scheduler;
     }
 
+    private long acted;
+    private long busyNanos;
+    private final long startTick = Bukkit.getCurrentTick();
+
     /** Every tick. */
     public void tick() {
-        if (!scheduler.isEmpty()) scheduler.tick(Bukkit.getCurrentTick(), this::run);
+        if (scheduler.isEmpty()) return;
+        long t = System.nanoTime();
+        scheduler.tick(Bukkit.getCurrentTick(), this::run);
+        busyNanos += System.nanoTime() - t;
+    }
+
+    /** For /sdstatus. */
+    public List<String> status() {
+        long ticks = Math.max(1, Bukkit.getCurrentTick() - startTick);
+        return List.of(
+                "Automatic Dispensers: " + scheduler.size() + " known; " + scheduler.runsTotal() + " runs ("
+                        + acted + " did something) in " + ticks + " ticks = "
+                        + String.format("%.2f", scheduler.runsTotal() / (double) ticks) + " runs/tick",
+                "Main thread: " + String.format("%.1f", busyNanos / 1000.0 / ticks) + " us/tick on average, "
+                        + String.format("%.1f", scheduler.runsTotal() == 0 ? 0 : busyNanos / 1000.0 / scheduler.runsTotal())
+                        + " us/run",
+                "Intervals (ticks: dispensers): " + scheduler.intervalCounts());
     }
 
     /** Finds Automatic Dispensers in chunks that are already loaded (plugin start). */
@@ -108,12 +128,13 @@ public final class AutoDispensers implements Listener {
         Chunk.LoadLevel level = w.getChunkAt(p.x() >> 4, p.z() >> 4).getLoadLevel();
         if (level != Chunk.LoadLevel.TICKING && level != Chunk.LoadLevel.ENTITY_TICKING) return AutoScheduler.Result.IDLE;
         Block b = w.getBlockAt(p.x(), p.y(), p.z());
-        if (!AutoBlocks.isAutomatic(b)) return AutoScheduler.Result.REMOVE;
-        if (b.isBlockPowered() || b.isBlockIndirectlyPowered()) return AutoScheduler.Result.IDLE;
         DispenseContext ctx = DispenseContext.of(settings, b);
-        if (ctx == null) return AutoScheduler.Result.REMOVE;
+        if (ctx == null || !AutoBlocks.isAutomatic(ctx.state)) return AutoScheduler.Result.REMOVE;
+        if (b.isBlockIndirectlyPowered()) return AutoScheduler.Result.IDLE; // includes direct power
         try {
-            return DispenserListener.run(ctx) ? AutoScheduler.Result.ACTED : AutoScheduler.Result.IDLE;
+            if (!DispenserListener.run(ctx)) return AutoScheduler.Result.IDLE;
+            acted++;
+            return AutoScheduler.Result.ACTED;
         } catch (RuntimeException e) {
             if (failed.add(p)) log.log(java.util.logging.Level.WARNING, "Automatic Dispenser at " + p + " failed", e);
             return AutoScheduler.Result.IDLE;
@@ -141,6 +162,11 @@ public final class AutoDispensers implements Listener {
         if (!(b.getState(false) instanceof Dispenser d)) return;
         AutoBlocks.mark(d);
         scheduler.add(Pos.of(b), Bukkit.getCurrentTick());
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onBreak(org.bukkit.event.block.BlockBreakEvent e) {
+        if (e.getBlock().getType() == Material.DISPENSER) scheduler.remove(Pos.of(e.getBlock()));
     }
 
     /** Breaking one drops an Automatic Dispenser, not a plain dispenser. */

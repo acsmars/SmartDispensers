@@ -219,7 +219,7 @@ public final class Settings {
 
     private static Auto autoSettings(FileConfiguration config) {
         int min = Math.max(1, config.getInt("automatic.min-interval-ticks", 20));
-        int max = Math.max(min, config.getInt("automatic.max-interval-ticks", 200));
+        int max = Math.max(min, config.getInt("automatic.max-interval-ticks", 600));
         return new Auto(config.getBoolean("automatic.recipe", true), min, max,
                 Math.max(1, config.getInt("automatic.max-runs-per-tick", 64)),
                 Math.max(0, config.getLong("automatic.budget-micros", 300)));

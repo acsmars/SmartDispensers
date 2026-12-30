@@ -17,8 +17,9 @@ import java.util.UUID;
  * Dispensers linked to an EchoVault network. The link is the network's UUID in the dispenser's
  * persistent data, so it lives and dies with the block. Output goes to the network first
  * ({@link #store}); plain stackable items the dispenser uses up (seeds, food, buckets) are refilled
- * from it: low stacks are topped up after each action, and an item that ran out completely is
- * remembered ({@link Keys#REFILL}) and put back as soon as the network has some.
+ * from it: low stacks are topped up after each action, and the items it is meant to hold (those in it
+ * when it was linked, plus any that ran out since; {@link Keys#REFILL}) are put back when they run
+ * out completely, as soon as the network has some.
  * Without EchoVault (or with linking off) {@link #active()} is false and nothing here runs.
  */
 public final class Links {
@@ -51,15 +52,27 @@ public final class Links {
         }
     }
 
-    /** Links (or, with null, unlinks) a dispenser. Unlinking forgets what it was waiting to refill. */
+    /**
+     * Links (or, with null, unlinks) a dispenser. Linking remembers the plain stackable items in it
+     * right now (seeds, food, buckets) as the ones to keep stocked, so they come back even if they run
+     * out completely. Unlinking forgets them.
+     */
     public static void setNetwork(Dispenser state, UUID network) {
         PersistentDataContainer pdc = state.getPersistentDataContainer();
         if (network == null) {
             pdc.remove(Keys.NETWORK);
             pdc.remove(Keys.REFILL);
-        } else {
-            pdc.set(Keys.NETWORK, PersistentDataType.STRING, network.toString());
+            return;
         }
+        pdc.set(Keys.NETWORK, PersistentDataType.STRING, network.toString());
+        List<String> stock = new ArrayList<>();
+        for (ItemStack stack : state.getInventory().getContents()) {
+            if (!refillable(stack)) continue;
+            String key = stack.getType().getKey().toString();
+            if (!stock.contains(key)) stock.add(key);
+        }
+        if (stock.isEmpty()) pdc.remove(Keys.REFILL);
+        else pdc.set(Keys.REFILL, PersistentDataType.LIST.strings(), stock);
     }
 
     public static List<ItemStack> store(DispenseContext ctx, List<ItemStack> items) {
@@ -71,47 +84,46 @@ public final class Links {
         return stack != null && !stack.isEmpty() && stack.getMaxStackSize() > 1 && stack.isSimilar(ItemStack.of(stack.getType()));
     }
 
-    /** Called when the last item of a slot is used up. */
+    /** Called when the last item of a slot is used up: from now on it's kept stocked. */
     public static void wantRefill(DispenseContext ctx, ItemStack lastOne) {
         if (!refill || !refillable(lastOne)) return;
-        List<String> wants = wants(ctx.state);
+        List<String> stock = wants(ctx.state);
         String key = lastOne.getType().getKey().toString();
-        if (wants.contains(key)) return;
-        wants.add(key);
-        ctx.state.getPersistentDataContainer().set(Keys.REFILL, PersistentDataType.LIST.strings(), wants);
+        if (stock.contains(key)) return;
+        stock.add(key);
+        save(ctx.state, stock);
     }
 
-    /** Puts back items that ran out, into empty slots, as far as the network has them. */
+    private static void save(Dispenser state, List<String> stock) {
+        if (stock.isEmpty()) state.getPersistentDataContainer().remove(Keys.REFILL);
+        else state.getPersistentDataContainer().set(Keys.REFILL, PersistentDataType.LIST.strings(), stock);
+    }
+
+    /**
+     * Puts back stocked items that ran out completely, into empty slots, as far as the network has
+     * them. (Items still present are handled by {@link #topUp}.)
+     */
     public static void refillWanted(DispenseContext ctx) {
         if (!refill || bridge == null) return;
         if (!ctx.state.getPersistentDataContainer().has(Keys.REFILL)) return;
-        List<String> wants = wants(ctx.state);
+        List<String> stock = wants(ctx.state);
         Inventory inv = ctx.inventory;
         boolean changed = false;
-        for (var it = wants.iterator(); it.hasNext(); ) {
+        for (var it = stock.iterator(); it.hasNext(); ) {
             Material material = material(it.next());
             if (material == null) {
                 it.remove();
                 changed = true;
                 continue;
             }
-            if (inv.contains(material)) { // the player put some back, or a hopper did
-                it.remove();
-                changed = true;
-                continue;
-            }
+            if (inv.contains(material)) continue;
             int empty = inv.firstEmpty();
             if (empty < 0) break;
             ItemStack got = bridge.take(ctx.network, ItemStack.of(material), material.getMaxStackSize(),
                     NetworkBridge.source(ctx.dispenser));
-            if (got == null) continue;
-            inv.setItem(empty, got);
-            it.remove();
-            changed = true;
+            if (got != null) inv.setItem(empty, got);
         }
-        if (!changed) return;
-        if (wants.isEmpty()) ctx.state.getPersistentDataContainer().remove(Keys.REFILL);
-        else ctx.state.getPersistentDataContainer().set(Keys.REFILL, PersistentDataType.LIST.strings(), wants);
+        if (changed) save(ctx.state, stock);
     }
 
     /** Fills plain stacks that are at half or less back up to a full stack. */
@@ -136,8 +148,13 @@ public final class Links {
         return list == null ? new ArrayList<>() : new ArrayList<>(list);
     }
 
+    /** Stock-list keys are read on every run of a linked dispenser: parse each one once. */
+    private static final java.util.Map<String, java.util.Optional<Material>> MATERIALS = new java.util.HashMap<>();
+
     private static Material material(String key) {
-        Material m = Material.matchMaterial(key);
-        return m == null || !m.isItem() ? null : m;
+        return MATERIALS.computeIfAbsent(key, k -> {
+            Material m = Material.matchMaterial(k);
+            return java.util.Optional.ofNullable(m == null || !m.isItem() ? null : m);
+        }).orElse(null);
     }
 }

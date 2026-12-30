@@ -107,6 +107,13 @@ public final class AutoScheduler<K> {
         return lastRuns;
     }
 
+    /** How many dispensers currently have each interval (status). */
+    public java.util.SortedMap<Integer, Integer> intervalCounts() {
+        java.util.SortedMap<Integer, Integer> counts = new java.util.TreeMap<>();
+        for (Entry<K> e : live.values()) counts.merge(e.interval, 1, Integer::sum);
+        return counts;
+    }
+
     /** The current interval of a dispenser, or -1 (tests, status). */
     public int intervalOf(K key) {
         Entry<K> e = live.get(key);

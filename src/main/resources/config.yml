@@ -147,7 +147,7 @@ break:
 automatic:
   recipe: true
   min-interval-ticks: 20
-  max-interval-ticks: 200
+  max-interval-ticks: 600
   # Per-tick caps across all Automatic Dispensers; the rest wait for the next tick (oldest first).
   max-runs-per-tick: 64
   budget-micros: 300
