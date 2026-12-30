@@ -42,10 +42,19 @@ public class BreakWithTool implements Interaction {
         if (!instant && !speedsUp(tool, blockType)) return false;
         if (isUnripe(target)) return false;
         if (Protection.isProtected(ctx.settings, target)) return false;
-        if (target.getDrops(item).isEmpty()) return false;
+        // Snow layers and chorus flowers only drop when an entity breaks them; work those out here.
+        EntityGatedDrops.Drop gated = EntityGatedDrops.handles(target.getType())
+                ? EntityGatedDrops.of(target.getType(),
+                        target.getBlockData() instanceof org.bukkit.block.data.type.Snow snow ? snow.getLayers() : 1,
+                        item.containsEnchantment(org.bukkit.enchantments.Enchantment.SILK_TOUCH))
+                : null;
+        if (gated == null && target.getDrops(item).isEmpty()) return false;
 
         // Drops go to the output container (below the dispenser, then below the block), else in front.
-        ctx.deliver(DropCapture.capture(() -> target.breakNaturally(item, true, false)));
+        java.util.List<ItemStack> drops = new java.util.ArrayList<>(
+                DropCapture.capture(() -> target.breakNaturally(item, true, false)));
+        if (gated != null) drops.add(ItemStack.of(gated.type(), gated.amount()));
+        ctx.deliver(drops);
         if (!instant) ctx.wear(slot, tool.damagePerBlock(), type);
         return true;
     }
