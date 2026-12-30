@@ -95,7 +95,7 @@ When there's nothing to do, tools, buckets, food and seeds stay in the dispenser
 ---
 <b>Automatic</b>
 
-Craft a dispenser with a clock to get an <b>Automatic Dispenser</b>. It works on its own: no redstone clock needed.
+Craft a dispenser with a clock, or right-click a placed one with a clock, to get an <b>Automatic Dispenser</b>. It works on its own.
 
 A redstone signal pauses it, so a lever switches a farm off.
 ---

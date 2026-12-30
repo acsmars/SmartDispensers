@@ -164,6 +164,35 @@ public final class AutoDispensers implements Listener {
         scheduler.add(Pos.of(b), Bukkit.getCurrentTick());
     }
 
+    /**
+     * Right-clicking a plain dispenser with a clock makes it automatic in place (same items, same
+     * link), using up the clock outside creative. Protection plugins that deny the click win.
+     */
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onClockClick(org.bukkit.event.player.PlayerInteractEvent e) {
+        if (!settings.autoRecipe()) return;
+        if (e.getAction() != org.bukkit.event.block.Action.RIGHT_CLICK_BLOCK) return;
+        ItemStack item = e.getItem();
+        Block b = e.getClickedBlock();
+        if (item == null || item.getType() != Material.CLOCK || b == null || b.getType() != Material.DISPENSER) return;
+        if (e.useInteractedBlock() == org.bukkit.event.Event.Result.DENY) return;
+        if (!(b.getState(false) instanceof Dispenser d) || AutoBlocks.isAutomatic(d)) return;
+        e.setCancelled(true); // don't open the window
+        Player p = e.getPlayer();
+        AutoBlocks.mark(d);
+        scheduler.add(Pos.of(b), Bukkit.getCurrentTick());
+        if (p.getGameMode() != GameMode.CREATIVE && e.getHand() != null) {
+            ItemStack left = item.getAmount() > 1 ? item.asQuantity(item.getAmount() - 1) : null;
+            p.getInventory().setItem(e.getHand(), left);
+        }
+        p.swingHand(e.getHand() == null ? org.bukkit.inventory.EquipmentSlot.HAND : e.getHand());
+        Location c = b.getLocation().add(0.5, 0.5, 0.5);
+        b.getWorld().playSound(c, org.bukkit.Sound.BLOCK_SMITHING_TABLE_USE, org.bukkit.SoundCategory.BLOCKS, 0.8f, 1.2f);
+        b.getWorld().spawnParticle(org.bukkit.Particle.WAX_ON, c, 12, 0.4, 0.4, 0.4, 0);
+        p.sendActionBar(net.kyori.adventure.text.Component.text("Now an Automatic Dispenser",
+                net.kyori.adventure.text.format.NamedTextColor.GOLD));
+    }
+
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onBreak(org.bukkit.event.block.BlockBreakEvent e) {
         if (e.getBlock().getType() == Material.DISPENSER) scheduler.remove(Pos.of(e.getBlock()));
